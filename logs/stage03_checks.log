@@ -1,0 +1,84 @@
+K14 Stage 03 comprehensive checks (rerun)
+Waktu UTC: 2026-12-13T01:55:05Z
+
+1) Deliverable
+PASS  tools/generate_data.cpp ada
+PASS  data/dataset_synthetic.csv ada
+PASS  docs/data_dictionary.md ada
+
+2) Build exact command
+build_exit=0 build_stderr_bytes=0
+PASS  build exit 0
+PASS  tanpa diagnostic compiler
+
+3) Run generator
+run_exit=0
+PASS  run exit 0
+
+4) CSV structure
+data_rows=30
+header=id,lokasi,konsentrasi_A,konsentrasi_B,durasi_paparan,kategori_risiko,kelompok_rentan,data_origin,seed
+PASS  tepat 30 baris data
+PASS  header sesuai
+empty_fields=0
+PASS  tidak ada field kosong
+
+5) ID, rentang, enum, metadata
+duplicate_ids=0 bad_id_format=0 bad_ranges=0 bad_enums=0 bad_metadata=0
+PASS  ID unik
+PASS  format ID valid
+PASS  rentang nilai valid
+PASS  enum lokasi/risiko valid
+PASS  data_origin dan seed sesuai
+
+6) Variasi dan edge cases
+unique_locations=4 risk_set_ok=1 tie_pairs=1 tie_id_variants=1
+PASS  empat lokasi hadir
+PASS  lima kategori risiko hadir
+PASS  ada pasangan tie-break
+PASS  K14-001 dan K14-005 identik kecuali ID
+PASS  edge bawah K14-004
+PASS  edge atas K14-011
+
+7) Reproduksibilitas seed 42
+sha256=3c6d0d6ad473d5439a6fd866034565007dfbbf358ba80bef6beebbdc1aa17e28
+reproducible=1
+PASS  dua run identik
+PASS  hash sesuai data dictionary
+
+8) Batas materi dan dokumentasi
+PASS  tanpa std::sort/find/list/stack di generator
+PASS  tidak ada source aplikasi src/
+PASS  data dictionary memuat: data_origin
+PASS  data dictionary memuat: seed
+PASS  data dictionary memuat: Rentang/nilai
+PASS  data dictionary memuat: Distribusi
+PASS  data dictionary memuat: Hubungan antarvariabel
+PASS  data dictionary memuat: Asumsi dan batasan
+PASS  data dictionary memuat: K14-004
+PASS  data dictionary memuat: K14-011
+PASS  data dictionary memuat: K14-001
+
+OVERALL: PASS
+K14 final state check after PROGRESS update
+Waktu UTC: 2026-12-13T01:56:13Z
+PROGRESS stage rows = 12
+Stage 03 row: | 03 | Generator 30 data sintetis C++17 | **Selesai** | `tools/generate_data.cpp`, `data/dataset_synthetic.csv` (30 baris), `docs/data_dictionary.md`, log build/validasi/reproduksibilitas. |
+Generated data rows = 30
+Generator source present = yes
+Data dictionary present = yes
+Stray numeric file check = 13
+
+OVERALL: PASS
+
+Clarification: previous numeric-name check matched prompt files such as 00_README.
+Bare numeric filename count = 0
+Bare numeric files expected = 0
+
+Final rebuild after explicit <exception> include
+Waktu UTC: 2026-12-13T01:56:39Z
+build_exit=0 build_stderr_bytes=0
+run_exit=0
+sha256=3c6d0d6ad473d5439a6fd866034565007dfbbf358ba80bef6beebbdc1aa17e28
+data_rows=30
+OVERALL: PASS

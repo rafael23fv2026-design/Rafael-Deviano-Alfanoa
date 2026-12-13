@@ -1,0 +1,34 @@
+Stage 05 build log
+Waktu UTC: 2026-12-13T02:19:42Z
+
+[app]
+app_build_exit=0
+
+[tests]
+tests_build_exit=0
+
+Stage 05 rebuild after parser fix
+Waktu UTC: 2026-12-13T02:20:39Z
+app_build_exit=0
+tests_build_exit=0
+
+Stage 05 rebuild after PROJECT_SPEC tie-break alignment
+Waktu UTC: 2026-12-13T02:23:52Z
+app_build_exit=0
+tests/stage05_tests.cpp: In function ‘RankingEntry {anonymous}::makeEntry(const std::string&, double, double)’:
+tests/stage05_tests.cpp:53:11: error: ‘struct RankingEntry’ has no member named ‘m1TieKey’
+   53 |     entry.m1TieKey = m1;
+      |           ^~~~~~~~
+tests_build_exit=1
+
+Stage 05 rebuild after test fixture fix
+Waktu UTC: 2026-12-13T02:24:04Z
+app_build_exit=0
+tests_build_exit=0
+
+Stage 05 final rebuild
+Waktu UTC: 2026-12-13T02:25:13Z
+app_build_exit=0
+tests_build_exit=0
+
+FINAL STATE: app_build_exit=0, tests_build_exit=0, unit tests 39 PASS, 0 FAIL.

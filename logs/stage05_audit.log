@@ -1,0 +1,41 @@
+Stage 05 forbidden STL audit
+Waktu UTC: 2026-12-13T02:21:09Z
+Pola: std::sort, std::find, std::list, std::stack pada src/ dan tests/
+src/stage05.cpp:171:    out << "Jejak berasal dari pemanggilan fungsi C++ nyata, bukan std::stack "
+
+HASIL: FAIL (pola terlarang ditemukan)
+
+Audit komentar/struktur CallStack palsu:
+src/stage05.cpp:171:    out << "Jejak berasal dari pemanggilan fungsi C++ nyata, bukan std::stack "
+HASIL: FAIL
+
+Stage 05 forbidden STL audit (corrected token pattern)
+Waktu UTC: 2026-12-13T02:21:13Z
+Pola kode: std::sort(, std::find(, std::list<, std::stack<
+Tidak ditemukan pola terlarang.
+HASIL: PASS
+
+Audit struktur CallStack palsu:
+Tidak ditemukan CallStack palsu atau std::stack.
+HASIL: PASS
+
+Catatan: FAIL pertama adalah false positive karena string pesan menyebut std::stack; audit pola kode final PASS.
+
+Stage 05 forbidden STL audit after tie-break alignment
+Waktu UTC: 2026-12-13T02:24:43Z
+Pola kode: std::sort(, std::find(, std::list<, std::stack<
+Tidak ditemukan pola terlarang.
+HASIL: PASS
+
+Audit struktur CallStack palsu:
+Tidak ditemukan CallStack palsu atau std::stack.
+HASIL: PASS
+
+Stage 05 final audit
+Waktu UTC: 2026-12-13T02:25:32Z
+Tidak ditemukan std::sort/std::find/std::list/std::stack dalam kode.
+HASIL: PASS
+Tidak ditemukan CallStack palsu atau std::stack.
+HASIL: PASS
+Jumlah record CSV: 30
+Jumlah tahap PROGRESS: 12

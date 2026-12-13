@@ -1,0 +1,9 @@
+Stage 05 final sanitizer
+Waktu UTC: 2026-12-13T02:25:23Z
+san_build_exit=0
+[PASS] Linear Search ID pada dataset tidak ditemukan
+[PASS] Linear Search lokasi Industri menemukan 8 record
+
+Total checks: 39, failures: 0
+OVERALL: PASS
+san_run_exit=0

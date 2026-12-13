@@ -1,0 +1,17 @@
+K14 Stage 03 generator rebuild/run (edge cases)
+Waktu UTC: 2026-12-13T01:51:32Z
+
+[build] g++ -std=c++17 -Wall -Wextra -pedantic tools/generate_data.cpp -o generate_data
+build exit=0
+
+[run] ./generate_data
+Dataset sintetis berhasil dibuat.
+Jumlah record: 30
+Seed: 42
+Output: data/dataset_synthetic.csv
+Origin: SYNTHETIC
+run exit=0
+
+[rows] data rows excluding header: 30
+
+OVERALL: PASS

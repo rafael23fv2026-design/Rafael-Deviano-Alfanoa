@@ -1,0 +1,69 @@
+K14 Stage 01 document checks
+Waktu UTC: 2026-12-13T01:39:43Z
+Workspace: /workspaces/Rafael-Deviano-Alfanoa
+
+1) File deliverable
+PASS  PROJECT_SPEC.md ada
+PASS  AGENTS.md ada
+PASS  PROGRESS.md ada
+
+2) Bobot indikator (dibaca dari tabel PROJECT_SPEC.md)
+M1 total parsed = 100 (harus 100)
+M2 total parsed = 100 (harus 100)
+PASS  total bobot M1 = 100
+PASS  total bobot M2 = 100
+
+3) Formula dan aturan kunci
+PASS  formula S = 0.50M1 + 0.50M2
+PASS  aturan max == min -> 50
+PASS  normalisasi A dan B terpisah
+PASS  skor tampil 2 desimal
+
+4) Status record
+PASS  status VALID
+PASS  status DATA_INCOMPLETE
+PASS  status INVALID
+PASS  hanya VALID diranking
+
+5) Pemetaan enam materi RPS
+PASS  materi: Sorting manual
+PASS  materi: Searching manual
+PASS  materi: Pointer
+PASS  materi: Linked List manual
+PASS  materi: Stack LIFO manual
+PASS  materi: Call Stack
+
+6) Kelengkapan bagian wajib PROJECT_SPEC.md
+PASS  heading: ## 2. Masalah
+PASS  heading: ## 3. Tujuan
+PASS  heading: ## 4. Aktor
+PASS  heading: ## 5. Ruang lingkup
+PASS  heading: ## 6. Fitur inti
+PASS  heading: ## 7. Non-fitur
+PASS  heading: ## 8. Kebutuhan fungsional
+PASS  heading: ## 9. Kebutuhan nonfungsional
+PASS  heading: ## 10. Input, proses, dan output
+PASS  heading: ## 13. Status record dan aturan pengecualian
+PASS  heading: ## 14. Pemetaan enam materi RPS ke fungsi aplikasi
+PASS  heading: ## 15. Risiko dan mitigasi
+PASS  heading: ## 16. Batasan
+PASS  heading: ## 17. Acceptance criteria
+
+7) Aturan kerja dan 12 tahap
+PASS  AGENTS: Big Pickle
+PASS  AGENTS: FULL STOP
+PASS  AGENTS: larangan std::sort
+Jumlah baris tahap terdeteksi = 12 (harus 12)
+PASS  PROGRESS berisi 12 tahap
+
+8) Batas Tahap 01: belum ada kode fitur
+Jumlah file source C/C++ terdeteksi = 0 (harus 0)
+PASS  tidak ada file .cpp/.hpp/.h/.cc
+
+OVERALL: PASS
+
+Final state check after PROGRESS update
+Waktu UTC: 2026-12-13T01:40:07Z
+PROGRESS stage rows = 12
+C/C++ source files = 0
+PROGRESS overall status line: | Pemeriksaan dokumen Tahap 01 | **PASS** | 38 pemeriksaan statis lulus; lihat `logs/stage01_checks.log`. |

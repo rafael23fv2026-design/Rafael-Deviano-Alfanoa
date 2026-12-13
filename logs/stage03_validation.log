@@ -1,0 +1,27 @@
+K14 Stage 03 dataset validation (edge cases)
+Waktu UTC: 2026-12-13T01:51:40Z
+records=30
+duplicate_id_count=0
+bad_range_A=0
+bad_range_B=0
+bad_range_duration=0
+bad_range_vulnerable=0
+bad_origin=0
+bad_seed=0
+bad_id_format=0
+bad_location_enum=0
+bad_risk_enum=0
+unique_locations=4
+unique_risk_categories=5
+identical_scoring_pairs=1
+A_min=8.4 A_max=496.8
+B_min=4.75 B_max=298.2
+duration_min=0.6 duration_max=23.9
+vulnerable_min=8 vulnerable_max=992
+location_counts: Permukiman=8 Industri=8 Taman=4 Jalan=10
+risk_counts: Rendah=4 Tinggi=10 Sangat Tinggi=3 Sedang=12 Sangat Rendah=1
+
+Reproducibility check (seed 42, two runs)
+dataset_reproducible=PASS
+sha256=3c6d0d6ad473d5439a6fd866034565007dfbbf358ba80bef6beebbdc1aa17e28
+stdout=Dataset sintetis berhasil dibuat. Jumlah record: 30 Seed: 42 Output: data/dataset_synthetic.csv Origin: SYNTHETIC 

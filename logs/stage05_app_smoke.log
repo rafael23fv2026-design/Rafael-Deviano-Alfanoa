@@ -1,0 +1,193 @@
+Stage 05 app smoke after tie-break alignment
+Waktu UTC: 2026-12-13T02:24:23Z
+Input: ranking, cari ID ditemukan, cari ID tidak ditemukan, cari lokasi, call stack, keluar
+
+Dataset: data/dataset_synthetic.csv
+Total record: 30, VALID: 30
+
+=== K14 Tahap 05: Sorting, Searching, Call Stack ===
+1. Tampilkan semua record
+2. Urutkan dan tampilkan ranking (Selection Sort)
+3. Cari berdasarkan ID (Linear Search)
+4. Cari berdasarkan lokasi (Linear Search)
+5. Demonstrasi Call Stack
+0. Keluar
+Pilih menu: 
+=== Ranking Tahap 05 (prioritas sementara) ===
+Urutan: skor prioritas menurun, lalu ID menaik.
+Skor prioritas memakai rubrik kategori risiko; M1/M2/S final belum dihitung.
+
+No  ID       Lokasi       Risiko         Prioritas     
+-------------------------------------------------------
+1   K14-011  Industri     Sangat Tinggi  100.00        
+2   K14-018  Jalan        Sangat Tinggi  100.00        
+3   K14-019  Industri     Sangat Tinggi  100.00        
+4   K14-006  Jalan        Tinggi         75.00         
+5   K14-007  Permukiman   Tinggi         75.00         
+6   K14-009  Permukiman   Tinggi         75.00         
+7   K14-014  Jalan        Tinggi         75.00         
+8   K14-015  Industri     Tinggi         75.00         
+9   K14-016  Industri     Tinggi         75.00         
+10  K14-021  Jalan        Tinggi         75.00         
+11  K14-023  Industri     Tinggi         75.00         
+12  K14-024  Industri     Tinggi         75.00         
+13  K14-029  Industri     Tinggi         75.00         
+14  K14-001  Jalan        Sedang         50.00         
+15  K14-002  Permukiman   Sedang         50.00         
+16  K14-003  Permukiman   Sedang         50.00         
+17  K14-005  Jalan        Sedang         50.00         
+18  K14-008  Permukiman   Sedang         50.00         
+19  K14-010  Permukiman   Sedang         50.00         
+20  K14-013  Taman        Sedang         50.00         
+21  K14-017  Jalan        Sedang         50.00         
+22  K14-020  Jalan        Sedang         50.00         
+23  K14-022  Industri     Sedang         50.00         
+24  K14-027  Jalan        Sedang         50.00         
+25  K14-030  Permukiman   Sedang         50.00         
+26  K14-012  Taman        Rendah         25.00         
+27  K14-025  Jalan        Rendah         25.00         
+28  K14-026  Taman        Rendah         25.00         
+29  K14-028  Permukiman   Rendah         25.00         
+30  K14-004  Taman        Sangat Rendah  0.00          
+
+Ranking hanya berlaku untuk dataset/skenario ini dan bukan perbandingan lintas kelompok.
+
+=== K14 Tahap 05: Sorting, Searching, Call Stack ===
+1. Tampilkan semua record
+2. Urutkan dan tampilkan ranking (Selection Sort)
+3. Cari berdasarkan ID (Linear Search)
+4. Cari berdasarkan lokasi (Linear Search)
+5. Demonstrasi Call Stack
+0. Keluar
+Pilih menu: Masukkan ID: Jumlah perbandingan: 11
+ID              : K14-011
+Lokasi          : Industri
+Konsentrasi A   : 496.80 unit_A
+Konsentrasi B   : 298.20 unit_B
+Durasi paparan  : 23.90 jam
+Kategori risiko : Sangat Tinggi
+Kelompok rentan : 992
+Status          : VALID
+
+=== K14 Tahap 05: Sorting, Searching, Call Stack ===
+1. Tampilkan semua record
+2. Urutkan dan tampilkan ranking (Selection Sort)
+3. Cari berdasarkan ID (Linear Search)
+4. Cari berdasarkan lokasi (Linear Search)
+5. Demonstrasi Call Stack
+0. Keluar
+Pilih menu: Masukkan ID: Jumlah perbandingan: 30
+ID tidak ditemukan.
+
+=== K14 Tahap 05: Sorting, Searching, Call Stack ===
+1. Tampilkan semua record
+2. Urutkan dan tampilkan ranking (Selection Sort)
+3. Cari berdasarkan ID (Linear Search)
+4. Cari berdasarkan lokasi (Linear Search)
+5. Demonstrasi Call Stack
+0. Keluar
+Pilih menu: Masukkan lokasi (Jalan/Industri/Permukiman/Taman): Jumlah perbandingan: 30
+Ditemukan 8 record:
+
+ID              : K14-011
+Lokasi          : Industri
+Konsentrasi A   : 496.80 unit_A
+Konsentrasi B   : 298.20 unit_B
+Durasi paparan  : 23.90 jam
+Kategori risiko : Sangat Tinggi
+Kelompok rentan : 992
+Status          : VALID
+
+ID              : K14-015
+Lokasi          : Industri
+Konsentrasi A   : 380.21 unit_A
+Konsentrasi B   : 253.57 unit_B
+Durasi paparan  : 12.87 jam
+Kategori risiko : Tinggi
+Kelompok rentan : 781
+Status          : VALID
+
+ID              : K14-016
+Lokasi          : Industri
+Konsentrasi A   : 336.90 unit_A
+Konsentrasi B   : 217.12 unit_B
+Durasi paparan  : 17.46 jam
+Kategori risiko : Tinggi
+Kelompok rentan : 722
+Status          : VALID
+
+ID              : K14-019
+Lokasi          : Industri
+Konsentrasi A   : 415.58 unit_A
+Konsentrasi B   : 266.63 unit_B
+Durasi paparan  : 21.18 jam
+Kategori risiko : Sangat Tinggi
+Kelompok rentan : 890
+Status          : VALID
+
+ID              : K14-022
+Lokasi          : Industri
+Konsentrasi A   : 230.55 unit_A
+Konsentrasi B   : 106.74 unit_B
+Durasi paparan  : 12.94 jam
+Kategori risiko : Sedang
+Kelompok rentan : 473
+Status          : VALID
+
+ID              : K14-023
+Lokasi          : Industri
+Konsentrasi A   : 345.98 unit_A
+Konsentrasi B   : 244.76 unit_B
+Durasi paparan  : 16.09 jam
+Kategori risiko : Tinggi
+Kelompok rentan : 726
+Status          : VALID
+
+ID              : K14-024
+Lokasi          : Industri
+Konsentrasi A   : 349.64 unit_A
+Konsentrasi B   : 208.24 unit_B
+Durasi paparan  : 14.66 jam
+Kategori risiko : Tinggi
+Kelompok rentan : 631
+Status          : VALID
+
+ID              : K14-029
+Lokasi          : Industri
+Konsentrasi A   : 330.36 unit_A
+Konsentrasi B   : 176.97 unit_B
+Durasi paparan  : 10.54 jam
+Kategori risiko : Tinggi
+Kelompok rentan : 652
+Status          : VALID
+
+=== K14 Tahap 05: Sorting, Searching, Call Stack ===
+1. Tampilkan semua record
+2. Urutkan dan tampilkan ranking (Selection Sort)
+3. Cari berdasarkan ID (Linear Search)
+4. Cari berdasarkan lokasi (Linear Search)
+5. Demonstrasi Call Stack
+0. Keluar
+Pilih menu: 
+=== Demonstrasi Call Stack ===
+Record contoh: K14-001
+[enter] showRanking (depth 0)
+[enter] buildRanking (depth 1)
+[enter] calculateScores (depth 2)
+[enter] calculateStage05Priority (depth 3)
+[exit ] calculateStage05Priority (depth 3)
+[exit ] calculateScores (depth 2)
+[exit ] buildRanking (depth 1)
+[exit ] showRanking (depth 0)
+Kedalaman 0 adalah showRanking; setiap fungsi turunan menambah kedalaman.
+Jejak berasal dari pemanggilan fungsi C++ nyata, bukan std::stack atau struktur CallStack buatan.
+
+=== K14 Tahap 05: Sorting, Searching, Call Stack ===
+1. Tampilkan semua record
+2. Urutkan dan tampilkan ranking (Selection Sort)
+3. Cari berdasarkan ID (Linear Search)
+4. Cari berdasarkan lokasi (Linear Search)
+5. Demonstrasi Call Stack
+0. Keluar
+Pilih menu: 
+smoke_exit=0

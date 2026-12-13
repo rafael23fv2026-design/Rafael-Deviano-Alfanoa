@@ -1,0 +1,22 @@
+K14 Stage 02 design checks (bookkeeping)
+Waktu UTC: 2026-12-13T01:54:12Z
+PASS  docs/design.md ada
+Mermaid blocks = 6 (harus 6)
+PASS  enam flowchart Mermaid
+PASS  isi: IPO keseluruhan
+PASS  isi: IPO M1
+PASS  isi: IPO M2
+PASS  isi: Pseudocode
+PASS  isi: Candidate
+PASS  isi: Node
+PASS  isi: Selection Sort
+PASS  isi: Linear Search
+PASS  isi: Stack LIFO manual
+PASS  isi: Call Stack
+PASS  isi: Error handling
+PASS  isi: Menu aplikasi
+PASS  isi: Aturan ranking
+PASS  tidak ada source aplikasi src/
+Mermaid renderer: NOT RUN (mmdc tidak tersedia)
+
+OVERALL: PASS (static checks)

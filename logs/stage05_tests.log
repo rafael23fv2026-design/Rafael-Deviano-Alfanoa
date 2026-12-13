@@ -1,0 +1,43 @@
+=== Stage 05 Tests ===
+[PASS] Selection Sort pada data kosong tidak crash
+[PASS] buildRanking pada data kosong menghasilkan ranking kosong
+[PASS] Kedalaman Call Stack kembali 0 setelah ranking kosong
+[PASS] Selection Sort pada satu elemen mempertahankan elemen
+[PASS] Selection Sort membalik urutan naik menjadi prioritas menurun
+[PASS] Skor prioritas lebih tinggi di atas
+[PASS] Skor sama: ID lebih kecil menang
+[PASS] Skor sama: ID menengah berada di tengah
+[PASS] Skor sama: ID lebih besar berada di bawah
+[PASS] Semua skor sama: ID ascending
+[PASS] Linear Search ID menemukan target setelah trim
+[PASS] Linear Search ID berhenti pada kecocokan pertama
+[PASS] Linear Search ID tidak ditemukan
+[PASS] Linear Search ID memeriksa seluruh data bila tidak cocok
+[PASS] Linear Search lokasi mengumpulkan semua kecocokan
+[PASS] Linear Search lokasi memeriksa seluruh data
+[PASS] Linear Search lokasi mempertahankan urutan data
+[PASS] Linear Search lokasi tanpa kecocokan
+[PASS] Record INVALID dan DATA_INCOMPLETE tidak masuk ranking
+[PASS] Call Stack mencatat 8 entri masuk/keluar
+[PASS] Call Stack dimulai showRanking depth 0
+[PASS] showRanking memanggil buildRanking depth 1
+[PASS] buildRanking memanggil calculateScores depth 2
+[PASS] calculateScores memanggil perhitungan prioritas depth 3
+[PASS] Perhitungan prioritas keluar pada depth 3
+[PASS] Call Stack ditutup kembali di showRanking depth 0
+[PASS] Kedalaman Call Stack kembali 0
+[PASS] Dataset CSV berhasil dimuat
+[PASS] Dataset CSV tanpa error muat
+[PASS] Dataset CSV berisi 30 record
+[PASS] Seluruh record dataset utama VALID
+[PASS] Ranking dataset utama berisi 30 record
+[PASS] Record batas atas menjadi peringkat pertama pada kriteria Tahap 05
+[PASS] Record batas bawah menjadi peringkat terakhir pada kriteria Tahap 05
+[PASS] Tie pair K14-001 dan K14-005 diurutkan ID ascending
+[PASS] Seluruh ranking konsisten dengan comparator prioritas
+[PASS] Linear Search ID pada dataset menemukan K14-011
+[PASS] Linear Search ID pada dataset tidak ditemukan
+[PASS] Linear Search lokasi Industri menemukan 8 record
+
+Total checks: 39, failures: 0
+OVERALL: PASS
