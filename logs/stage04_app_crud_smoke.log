@@ -1,0 +1,241 @@
+Dataset: /tmp/opencode/k14_stage04_smoke.csv
+Total record: 3, VALID: 3
+Linked list: 3 node, VALID: 3
+
+=== K14 Console: Sorting, Searching, Stack, File Handling ===
+1. Tampilkan semua record
+2. Urutkan dan tampilkan ranking (Selection Sort)
+3. Cari berdasarkan ID (Linear Search)
+4. Cari berdasarkan lokasi (Linear Search)
+5. Demonstrasi Call Stack
+6. Simpan dataset ke CSV
+7. Muat dataset dari CSV (transaksional)
+8. Tampilkan riwayat aktivitas (Stack LIFO)
+9. Undo aksi terakhir
+10. Kelola data (CRUD Linked List manual)
+0. Keluar
+Pilih menu: List aktif: 3 node, VALID: 3.
+
+=== CRUD Data (Singly Linked List manual) ===
+1. Tampilkan semua node (traverse)
+2. Tambah record (insert di akhir)
+3. Cari record berdasarkan ID
+4. Ubah record berdasarkan ID
+5. Hapus record berdasarkan ID (awal/tengah/akhir)
+6. Hitung jumlah node
+7. Kosongkan list
+8. Tampilkan peta pointer (head/next/address)
+0. Kembali
+Pilih menu: Jumlah node: 3, VALID: 3.
+
+=== CRUD Data (Singly Linked List manual) ===
+1. Tampilkan semua node (traverse)
+2. Tambah record (insert di akhir)
+3. Cari record berdasarkan ID
+4. Ubah record berdasarkan ID
+5. Hapus record berdasarkan ID (awal/tengah/akhir)
+6. Hitung jumlah node
+7. Kosongkan list
+8. Tampilkan peta pointer (head/next/address)
+0. Kembali
+Pilih menu: ID       Lokasi           A      B  Durasi  Risiko          Rentan  Status
+K14-001  Jalan        100.00  50.00    8.00  Sedang             200  VALID           
+K14-002  Taman         50.00  25.00    4.00  Rendah             100  VALID           
+K14-003  Industri     200.00 100.00   12.00  Tinggi             400  VALID           
+Total node: 3.
+
+=== CRUD Data (Singly Linked List manual) ===
+1. Tampilkan semua node (traverse)
+2. Tambah record (insert di akhir)
+3. Cari record berdasarkan ID
+4. Ubah record berdasarkan ID
+5. Hapus record berdasarkan ID (awal/tengah/akhir)
+6. Hitung jumlah node
+7. Kosongkan list
+8. Tampilkan peta pointer (head/next/address)
+0. Kembali
+Pilih menu: ID yang dicari: ID              : K14-002
+Lokasi          : Taman
+Konsentrasi A   : 50.00 unit_A
+Konsentrasi B   : 25.00 unit_B
+Durasi paparan  : 4.00 jam
+Kategori risiko : Rendah
+Kelompok rentan : 100
+Status          : VALID
+Alamat node     : 0x6005b8c3c800
+
+=== CRUD Data (Singly Linked List manual) ===
+1. Tampilkan semua node (traverse)
+2. Tambah record (insert di akhir)
+3. Cari record berdasarkan ID
+4. Ubah record berdasarkan ID
+5. Hapus record berdasarkan ID (awal/tengah/akhir)
+6. Hitung jumlah node
+7. Kosongkan list
+8. Tampilkan peta pointer (head/next/address)
+0. Kembali
+Pilih menu: ID yang diubah: Data saat ini:
+ID              : K14-002
+Lokasi          : Taman
+Konsentrasi A   : 50.00 unit_A
+Konsentrasi B   : 25.00 unit_B
+Durasi paparan  : 4.00 jam
+Kategori risiko : Rendah
+Kelompok rentan : 100
+Status          : VALID
+Kosongkan input untuk mempertahankan nilai lama.
+ID: Lokasi (Jalan/Industri/Permukiman/Taman): Konsentrasi A (0-500): Konsentrasi B (0-300): Durasi paparan jam (0-24): Kategori risiko (Sangat Rendah/Rendah/Sedang/Tinggi/Sangat Tinggi): Kelompok rentan (0-1000): Data origin (SYNTHETIC): Seed (0-2147483647): Record K14-002 diperbarui menjadi K14-002.
+
+=== CRUD Data (Singly Linked List manual) ===
+1. Tampilkan semua node (traverse)
+2. Tambah record (insert di akhir)
+3. Cari record berdasarkan ID
+4. Ubah record berdasarkan ID
+5. Hapus record berdasarkan ID (awal/tengah/akhir)
+6. Hitung jumlah node
+7. Kosongkan list
+8. Tampilkan peta pointer (head/next/address)
+0. Kembali
+Pilih menu: ID: Lokasi (Jalan/Industri/Permukiman/Taman): Konsentrasi A (0-500): Konsentrasi B (0-300): Durasi paparan jam (0-24): Kategori risiko (Sangat Rendah/Rendah/Sedang/Tinggi/Sangat Tinggi): Kelompok rentan (0-1000): Data origin (SYNTHETIC): Seed (0-2147483647): Tambah gagal: ID duplikat: K14-002.
+
+=== CRUD Data (Singly Linked List manual) ===
+1. Tampilkan semua node (traverse)
+2. Tambah record (insert di akhir)
+3. Cari record berdasarkan ID
+4. Ubah record berdasarkan ID
+5. Hapus record berdasarkan ID (awal/tengah/akhir)
+6. Hitung jumlah node
+7. Kosongkan list
+8. Tampilkan peta pointer (head/next/address)
+0. Kembali
+Pilih menu: ID: Lokasi (Jalan/Industri/Permukiman/Taman): Konsentrasi A (0-500): Konsentrasi B (0-300): Durasi paparan jam (0-24): Kategori risiko (Sangat Rendah/Rendah/Sedang/Tinggi/Sangat Tinggi): Kelompok rentan (0-1000): Data origin (SYNTHETIC): Seed (0-2147483647): Record K14-004 ditambahkan di akhir; total node 4.
+
+=== CRUD Data (Singly Linked List manual) ===
+1. Tampilkan semua node (traverse)
+2. Tambah record (insert di akhir)
+3. Cari record berdasarkan ID
+4. Ubah record berdasarkan ID
+5. Hapus record berdasarkan ID (awal/tengah/akhir)
+6. Hitung jumlah node
+7. Kosongkan list
+8. Tampilkan peta pointer (head/next/address)
+0. Kembali
+Pilih menu: ID yang dihapus: Record K14-003 dihapus dari posisi tengah; total node 3.
+
+=== CRUD Data (Singly Linked List manual) ===
+1. Tampilkan semua node (traverse)
+2. Tambah record (insert di akhir)
+3. Cari record berdasarkan ID
+4. Ubah record berdasarkan ID
+5. Hapus record berdasarkan ID (awal/tengah/akhir)
+6. Hitung jumlah node
+7. Kosongkan list
+8. Tampilkan peta pointer (head/next/address)
+0. Kembali
+Pilih menu: ID yang dihapus: Record K14-001 dihapus dari posisi awal; total node 2.
+
+=== CRUD Data (Singly Linked List manual) ===
+1. Tampilkan semua node (traverse)
+2. Tambah record (insert di akhir)
+3. Cari record berdasarkan ID
+4. Ubah record berdasarkan ID
+5. Hapus record berdasarkan ID (awal/tengah/akhir)
+6. Hitung jumlah node
+7. Kosongkan list
+8. Tampilkan peta pointer (head/next/address)
+0. Kembali
+Pilih menu: ID yang dihapus: Record K14-004 dihapus dari posisi akhir; total node 1.
+
+=== CRUD Data (Singly Linked List manual) ===
+1. Tampilkan semua node (traverse)
+2. Tambah record (insert di akhir)
+3. Cari record berdasarkan ID
+4. Ubah record berdasarkan ID
+5. Hapus record berdasarkan ID (awal/tengah/akhir)
+6. Hitung jumlah node
+7. Kosongkan list
+8. Tampilkan peta pointer (head/next/address)
+0. Kembali
+Pilih menu: 
+=== Peta Pointer Linked List ===
+head = 0x6005b8c3c800
+1. node=0x6005b8c3c800 id=K14-002 next=0
+nullptr ditampilkan sebagai 0
+
+=== CRUD Data (Singly Linked List manual) ===
+1. Tampilkan semua node (traverse)
+2. Tambah record (insert di akhir)
+3. Cari record berdasarkan ID
+4. Ubah record berdasarkan ID
+5. Hapus record berdasarkan ID (awal/tengah/akhir)
+6. Hitung jumlah node
+7. Kosongkan list
+8. Tampilkan peta pointer (head/next/address)
+0. Kembali
+Pilih menu: Ketik YA untuk mengosongkan list: 1 node dihapus; list kosong.
+
+=== CRUD Data (Singly Linked List manual) ===
+1. Tampilkan semua node (traverse)
+2. Tambah record (insert di akhir)
+3. Cari record berdasarkan ID
+4. Ubah record berdasarkan ID
+5. Hapus record berdasarkan ID (awal/tengah/akhir)
+6. Hitung jumlah node
+7. Kosongkan list
+8. Tampilkan peta pointer (head/next/address)
+0. Kembali
+Pilih menu: List kosong.
+
+=== CRUD Data (Singly Linked List manual) ===
+1. Tampilkan semua node (traverse)
+2. Tambah record (insert di akhir)
+3. Cari record berdasarkan ID
+4. Ubah record berdasarkan ID
+5. Hapus record berdasarkan ID (awal/tengah/akhir)
+6. Hitung jumlah node
+7. Kosongkan list
+8. Tampilkan peta pointer (head/next/address)
+0. Kembali
+Pilih menu: Jumlah node: 0, VALID: 0.
+
+=== CRUD Data (Singly Linked List manual) ===
+1. Tampilkan semua node (traverse)
+2. Tambah record (insert di akhir)
+3. Cari record berdasarkan ID
+4. Ubah record berdasarkan ID
+5. Hapus record berdasarkan ID (awal/tengah/akhir)
+6. Hitung jumlah node
+7. Kosongkan list
+8. Tampilkan peta pointer (head/next/address)
+0. Kembali
+Pilih menu: 
+=== Peta Pointer Linked List ===
+head = 0
+nullptr ditampilkan sebagai 0
+
+=== CRUD Data (Singly Linked List manual) ===
+1. Tampilkan semua node (traverse)
+2. Tambah record (insert di akhir)
+3. Cari record berdasarkan ID
+4. Ubah record berdasarkan ID
+5. Hapus record berdasarkan ID (awal/tengah/akhir)
+6. Hitung jumlah node
+7. Kosongkan list
+8. Tampilkan peta pointer (head/next/address)
+0. Kembali
+Pilih menu: 
+=== K14 Console: Sorting, Searching, Stack, File Handling ===
+1. Tampilkan semua record
+2. Urutkan dan tampilkan ranking (Selection Sort)
+3. Cari berdasarkan ID (Linear Search)
+4. Cari berdasarkan lokasi (Linear Search)
+5. Demonstrasi Call Stack
+6. Simpan dataset ke CSV
+7. Muat dataset dari CSV (transaksional)
+8. Tampilkan riwayat aktivitas (Stack LIFO)
+9. Undo aksi terakhir
+10. Kelola data (CRUD Linked List manual)
+0. Keluar
+Pilih menu: 
+[smoke_exit=0]
+[perintah: ./app /tmp/opencode/k14_stage04_smoke.csv dengan operasi CRUD linked list]

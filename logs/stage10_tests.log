@@ -1,0 +1,74 @@
+=== Stage 10 Tests ===
+[PASS] TP-02/13 dataset dapat dimuat
+[PASS] TP-02/13 dataset tanpa error muat
+[PASS] TP-02 dataset tepat 30 record
+[PASS] TP-13 seluruh record dataset utama VALID
+[PASS] TP-03 seluruh ID unik
+[PASS] TP-04 seluruh nilai berada dalam rentang
+[PASS] TP-05/06 seluruh enum lokasi dan risiko dikenal
+[PASS] TP-07 metadata SYNTHETIC dan seed 42 konsisten
+[PASS] TP-05 distribusi lokasi 10/8/8/4
+[PASS] TP-06 distribusi kategori risiko 1/4/12/10/3
+[PASS] TP-08 record batas bawah K14-004 ada
+[PASS] TP-08 nilai batas bawah K14-004 sesuai data dictionary
+[PASS] TP-09 record batas atas K14-011 ada
+[PASS] TP-09 nilai batas atas K14-011 sesuai data dictionary
+[PASS] TP-10 pasangan tie K14-001 dan K14-005 ada
+[PASS] TP-10 input skor K14-001 dan K14-005 identik
+[INFO] korelasi A-B = 0.929277
+[PASS] TP-11 korelasi positif konsentrasi A dan B
+[PASS] TP-11 rata-rata konsentrasi Jalan/Industri lebih tinggi
+[PASS] TP-11 rata-rata durasi Jalan/Industri lebih tinggi
+[PASS] TP-11 rata-rata skor risiko Jalan/Industri lebih tinggi
+[PASS] TP-11 rata-rata kelompok rentan Jalan/Industri lebih tinggi
+[PASS] TP-14 field kosong menghasilkan DATA_INCOMPLETE
+[PASS] TP-15 nilai di luar rentang menghasilkan INVALID
+[PASS] TP-16 enum tidak dikenal menghasilkan INVALID
+[PASS] TP-16 nilai tidak dapat diparse menghasilkan INVALID
+[PASS] TP-17 ID duplikat menandai semua record INVALID
+[PASS] TP-18 incomplete dan invalid sekaligus diprioritaskan INVALID
+[PASS] TP-19 Selection Sort data kosong aman
+[PASS] TP-19 Selection Sort satu elemen tetap
+[PASS] TP-20 skor lebih tinggi di atas
+[PASS] TP-21 tie skor diurutkan ID ascending
+[PASS] TP-24/20 ranking dataset berisi 30 record
+[PASS] TP-20/09 peringkat pertama K14-011
+[PASS] TP-20/08 peringkat terakhir K14-004
+[PASS] TP-20 ranking konsisten dengan comparator
+[PASS] TP-10/21 tie K14-001 sebelum K14-005
+[PASS] TP-24 ranking mengecualikan INVALID dan DATA_INCOMPLETE
+[PASS] TP-22 pencarian ID ditemukan setelah trim
+[PASS] TP-22 pencarian ID berhenti pada kecocokan pertama
+[PASS] TP-22 pencarian ID tidak ditemukan memeriksa 30 record
+[PASS] TP-23 pencarian lokasi Industri menemukan 8 record
+[PASS] TP-23 pencarian lokasi Taman case-insensitive
+[PASS] TP-23 pencarian pada data kosong aman
+[PASS] TP-24 rubrik kategori risiko 0/25/50/75/100
+[PASS] TP-25 Call Stack mencatat 8 entri
+[PASS] TP-25 Call Stack dimulai showRanking depth 0
+[PASS] TP-25 buildRanking depth 1
+[PASS] TP-25 perhitungan prioritas depth 3
+[PASS] TP-25 kedalaman Call Stack kembali 0
+[PASS] TP-26 stack baru kosong
+[PASS] TP-27 pop/peek stack kosong ditolak
+[PASS] TP-26 push tiga aksi berhasil
+[PASS] TP-26 peek mengembalikan aksi terakhir
+[PASS] TP-26 pop mengikuti urutan LIFO
+[PASS] TP-27 push sampai kapasitas berhasil
+[PASS] TP-27 push saat penuh ditolak
+[PASS] TP-27 push yang ditolak tidak menambah ukuran
+[PASS] TP-28 simpan dataset berhasil
+[PASS] TP-28 muat transaksional berhasil dengan 30 record
+[PASS] TP-28 seluruh field sama setelah round-trip
+[PASS] TP-29 field kurang menolak muat transaksional
+[PASS] TP-29 ID duplikat menolak muat transaksional
+[PASS] TP-29 file kosong menolak muat transaksional
+[PASS] TP-29 file hanya header menolak muat transaksional
+[PASS] TP-29 header salah menolak muat transaksional
+[PASS] TP-29 record INVALID menolak muat transaksional
+[PASS] TP-29 record DATA_INCOMPLETE menolak muat transaksional
+[PASS] TP-29 file tidak ditemukan menolak muat transaksional
+[PASS] TP-30 error tulis dilaporkan
+
+Total checks: 69, failures: 0
+OVERALL: PASS

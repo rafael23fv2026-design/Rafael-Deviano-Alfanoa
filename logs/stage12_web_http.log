@@ -1,0 +1,13 @@
+Stage 12 web static serve test
+Waktu UTC: 2026-12-13T07:18:09Z
+Catatan: ini menguji file statis via HTTP, bukan rendering browser.
+
+server_ready=1
+style_exit=0
+app_js_exit=0
+dataset_exit=0
+index_title=<title>K14 — Demo Statis Pemantauan Polusi Udara</title>
+app_js_bytes=14378
+web_dataset_rows=30
+web_dataset_sha256=3c6d0d6ad473d5439a6fd866034565007dfbbf358ba80bef6beebbdc1aa17e28
+server_stopped=1

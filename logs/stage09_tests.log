@@ -1,0 +1,52 @@
+=== Stage 09 Tests ===
+[PASS] Stack baru kosong
+[PASS] Stack baru belum penuh
+[PASS] Ukuran stack baru 0
+[PASS] Pop pada stack kosong ditolak
+[PASS] Peek pada stack kosong ditolak
+[PASS] Push tiga aksi berhasil
+[PASS] Ukuran stack menjadi 3
+[PASS] Stack tidak kosong setelah push
+[PASS] Peek mengembalikan elemen terakhir tanpa pop
+[PASS] Peek tidak mengubah ukuran stack
+[PASS] Pop LIFO mengembalikan C
+[PASS] Pop LIFO mengembalikan B
+[PASS] Pop LIFO mengembalikan A
+[PASS] Pop setelah kosong ditolak
+[PASS] Push sampai kapasitas berhasil
+[PASS] Stack penuh pada kapasitas tetap
+[PASS] Ukuran sama dengan kapasitas
+[PASS] Elemen teratas adalah aksi terakhir
+[PASS] Push saat penuh ditolak
+[PASS] Push yang ditolak tidak mengubah ukuran
+[PASS] Pop mengembalikan aksi terakhir
+[PASS] Stack tidak penuh setelah satu pop
+[PASS] Push aksi dengan snapshot berhasil
+[PASS] Pop aksi dengan snapshot berhasil
+[PASS] Snapshot record ikut tersimpan di stack
+[PASS] Field tanpa karakter khusus tidak diubah
+[PASS] Field berkoma diberi tanda kutip
+[PASS] Tanda kutip di dalam field digandakan
+[PASS] Field berbaris baru diberi tanda kutip
+[PASS] Parser CSV mengembalikan field berkoma
+[PASS] Parser CSV mengembalikan tanda kutip ganda
+[PASS] Escape dan parse CSV bolak-balik konsisten
+[PASS] Dataset awal berisi 30 record
+[PASS] Simpan dataset ke CSV berhasil
+[PASS] Muat transaksional file hasil simpan berhasil
+[PASS] Jumlah record sama setelah round-trip
+[PASS] Seluruh field record sama setelah round-trip
+[PASS] Field kurang menolak muat dan tidak mengembalikan record
+[PASS] ID duplikat menolak muat dan tidak mengembalikan record
+[PASS] Enum tidak dikenal menolak muat
+[PASS] Nilai tidak dapat diparse menolak muat
+[PASS] File kosong menolak muat
+[PASS] Header salah menolak muat
+[PASS] File tidak ditemukan menolak muat
+[PASS] File CSV ber-kutip dapat dimuat transaksional
+[PASS] Nilai ber-kutip dilepas tanpa tanda kutip
+[PASS] Simpan ke direktori tidak ada gagal
+[PASS] Kegagalan tulis dilaporkan
+
+Total checks: 48, failures: 0
+OVERALL: PASS

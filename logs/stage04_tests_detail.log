@@ -1,0 +1,102 @@
+[PASS] TP-41 list kosong: empty true
+[PASS] TP-41 list kosong: size 0
+[PASS] TP-41 list kosong: head nullptr
+[PASS] TP-41 list kosong: find null
+[PASS] TP-41 list kosong: valid 0
+[PASS] TP-41 list kosong: toRecords kosong
+[PASS] TP-41 list kosong: delete gagal
+[PASS] TP-41 list kosong: pesan not found
+[PASS] TP-41 list kosong: clear aman
+[PASS] TP-42 satu node: insert berhasil
+[PASS] TP-42 satu node: size 1
+[PASS] TP-42 satu node: head ada
+[PASS] TP-42 satu node: next nullptr
+[PASS] TP-42 satu node: find alamat head
+[PASS] TP-42 satu node: data sesuai
+[PASS] TP-42 satu node: valid 1
+[PASS] TP-42 satu node: toRecords 1
+[PASS] TP-42 copy ctor: node baru
+[PASS] TP-42 copy ctor: independen
+[PASS] TP-42 copy assign: deep copy
+[PASS] TP-42 copy assign: ubah salinan
+[PASS] TP-42 copy assign: asli tidak berubah
+[PASS] TP-42 move ctor: kepemilikan pindah
+[PASS] TP-42 move assign: kepemilikan pindah
+[PASS] TP-43 banyak node: insert A
+[PASS] TP-43 banyak node: insert B
+[PASS] TP-43 banyak node: insert C
+[PASS] TP-43 banyak node: size 3
+[PASS] TP-43 banyak node: head->next B
+[PASS] TP-43 banyak node: head->next->next C
+[PASS] TP-43 banyak node: tail next nullptr
+[PASS] TP-43 banyak node: find B alamat benar
+[PASS] TP-43 duplikat: insert ditolak
+[PASS] TP-43 duplikat: pesan duplikat
+[PASS] TP-43 duplikat: size tetap
+[PASS] TP-43 ID kosong: insert ditolak
+[PASS] TP-43 ID tidak ditemukan: find null
+[PASS] TP-43 update head: berhasil
+[PASS] TP-43 update head: data berubah
+[PASS] TP-43 update head: nilai A berubah
+[PASS] TP-43 update tengah: berhasil
+[PASS] TP-43 update tengah: alamat node tetap
+[PASS] TP-43 update tengah: data berubah
+[PASS] TP-43 update ID: berhasil
+[PASS] TP-43 update ID: ID lama hilang
+[PASS] TP-43 update ID duplikat: ditolak
+[PASS] TP-43 update ID duplikat: pesan
+[PASS] TP-43 update not found: ditolak
+[PASS] TP-43 update ID kosong: ditolak
+[PASS] TP-44 delete tengah: berhasil
+[PASS] TP-44 delete tengah: posisi tengah
+[PASS] TP-44 delete tengah: relink benar
+[PASS] TP-44 delete awal: berhasil
+[PASS] TP-44 delete awal: posisi awal
+[PASS] TP-44 delete awal: head baru
+[PASS] TP-44 delete akhir: berhasil
+[PASS] TP-44 delete akhir: posisi akhir
+[PASS] TP-44 delete akhir: size 1
+[PASS] TP-44 delete terakhir: berhasil
+[PASS] TP-44 delete terakhir: posisi head/tail
+[PASS] TP-44 delete terakhir: list kosong
+[PASS] TP-44 delete not found: ditolak
+[PASS] TP-44 delete not found: pesan
+[PASS] TP-44 clear banyak node: kosong
+[PASS] TP-45 countValid: hanya VALID
+[PASS] TP-45 countValid: semua node dihitung
+[PASS] TP-46 validasi: candidate valid diterima
+[PASS] TP-46 validasi: id kosong
+[PASS] TP-46 validasi: lokasi invalid
+[PASS] TP-46 validasi: A di atas batas
+[PASS] TP-46 validasi: B di bawah batas
+[PASS] TP-46 validasi: durasi di atas batas
+[PASS] TP-46 validasi: kategori invalid
+[PASS] TP-46 validasi: kelompok rentan di atas batas
+[PASS] TP-46 validasi: data origin invalid
+[PASS] TP-46 validasi: seed negatif
+[PASS] TP-46 validasi: NaN ditolak
+[PASS] TP-46 validasi: beberapa alasan digabung
+[PASS] TP-47 dataset: load ok
+[PASS] TP-47 dataset: tanpa error
+[PASS] TP-47 dataset: 30 record
+[PASS] TP-47 dataset: linked list 30 node
+[PASS] TP-47 dataset: 30 VALID
+[PASS] TP-47 dataset: head K14-001
+[PASS] TP-47 dataset: tail K14-030
+[PASS] TP-47 dataset: toRecords 30
+[PASS] TP-47 dataset: urutan dipertahankan
+[PASS] TP-47 dataset: seluruh field sama
+[PASS] TP-48 konversi: Record -> Candidate
+[PASS] TP-48 konversi: Candidate -> Record
+[PASS] TP-49 baris rusak: load selesai
+[PASS] TP-49 baris rusak: record parsial tidak masuk
+[PASS] TP-49 baris rusak: nomor baris dilaporkan
+[PASS] TP-49 baris rusak: K14-002 tidak dimasukkan
+[PASS] TP-49 baris rusak: linked list bersih
+[PASS] TP-50 duplikat file: dua record terbaca
+[PASS] TP-50 duplikat file: keduanya INVALID
+[PASS] TP-50 duplikat file: alasan duplikat
+[PASS] TP-50 duplikat file: list mempertahankan status
+
+Total checks: 99, failures: 0
+OVERALL: PASS

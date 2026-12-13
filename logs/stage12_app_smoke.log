@@ -1,0 +1,46 @@
+Stage 12 app smoke
+Waktu UTC: 2026-12-13T07:17:13Z
+
+app_smoke_exit=0
+Dataset: data/dataset_synthetic.csv
+Total record: 30, VALID: 30
+Linked list: 30 node, VALID: 30
+5. Demonstrasi Call Stack
+9. Undo aksi terakhir
+K14-005  Jalan        272.91   166.95   14.55     Sedang         530       VALID             
+K14-011  Industri     496.80   298.20   23.90     Sangat Tinggi  992       VALID             
+Total record: 30
+5. Demonstrasi Call Stack
+9. Undo aksi terakhir
+=== Ranking Tahap 05 (prioritas sementara) ===
+1   K14-011  Industri     Sangat Tinggi  100.00        
+17  K14-005  Jalan        Sedang         50.00         
+5. Demonstrasi Call Stack
+9. Undo aksi terakhir
+ID              : K14-011
+5. Demonstrasi Call Stack
+9. Undo aksi terakhir
+Ditemukan 8 record:
+ID              : K14-011
+5. Demonstrasi Call Stack
+9. Undo aksi terakhir
+=== Demonstrasi Call Stack ===
+[enter] showRanking (depth 0)
+[enter] buildRanking (depth 1)
+[enter] calculateScores (depth 2)
+[enter] calculateStage05Priority (depth 3)
+5. Demonstrasi Call Stack
+9. Undo aksi terakhir
+Pilih menu: Nama file tujuan [default: data/dataset_saved.csv]: Berhasil menyimpan 30 record ke /tmp/opencode/k14_stage12_saved.csv.
+5. Demonstrasi Call Stack
+9. Undo aksi terakhir
+Pilih menu: Nama file CSV yang dimuat [default: data/dataset_saved.csv]: Berhasil memuat 30 record dari /tmp/opencode/k14_stage12_saved.csv.
+Data aktif sekarang: 30 record, VALID: 30.
+5. Demonstrasi Call Stack
+9. Undo aksi terakhir
+Pilih menu: Undo aksi terakhir: Muat: /tmp/opencode/k14_stage12_saved.csv
+5. Demonstrasi Call Stack
+9. Undo aksi terakhir
+=== Riwayat Aktivitas (Stack LIFO manual) ===
+
+saved_rows=30

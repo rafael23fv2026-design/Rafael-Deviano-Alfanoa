@@ -1,0 +1,53 @@
+Stage 12 final build/test log
+Waktu UTC: 2026-12-13T07:16:31Z
+Compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+
+[app] exit=0 stderr_bytes=0
+[stage04_tests] exit=0 stderr_bytes=0
+[stage05_tests] exit=0 stderr_bytes=0
+[stage09_tests] exit=0 stderr_bytes=0
+[stage10_tests] exit=0 stderr_bytes=0
+[stage12_parity_tests] exit=0 stderr_bytes=0
+[generator] exit=0 stderr_bytes=0
+[validator] exit=0 stderr_bytes=0
+
+[stage04_tests]
+stage04_tests_exit=0
+
+Total checks: 99, failures: 0
+OVERALL: PASS
+
+[stage05_tests]
+stage05_tests_exit=0
+
+Total checks: 39, failures: 0
+OVERALL: PASS
+
+[stage09_tests]
+stage09_tests_exit=0
+
+Total checks: 48, failures: 0
+OVERALL: PASS
+
+[stage10_tests]
+stage10_tests_exit=0
+
+Total checks: 69, failures: 0
+OVERALL: PASS
+
+[stage12_parity_tests]
+stage12_parity_tests_exit=0
+status_missing_duration=DATA_INCOMPLETE
+status_out_of_range=INVALID
+duplicate_invalid_count=2
+
+[validator]
+validator_exit=0
+Total checks: 49, failures: 0, not_run: 5
+OVERALL: PASS (PARTIAL; 5 item NOT RUN)
+
+[generator reproducibility]
+generator_exit=0
+dataset_sha256=3c6d0d6ad473d5439a6fd866034565007dfbbf358ba80bef6beebbdc1aa17e28
+regen_sha256=3c6d0d6ad473d5439a6fd866034565007dfbbf358ba80bef6beebbdc1aa17e28
+regen_identical_exit=0

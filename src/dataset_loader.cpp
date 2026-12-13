@@ -1,5 +1,7 @@
 #include "dataset_loader.h"
 
+#include "csv_utils.h"
+#include "data_rules.h"
 #include "text_utils.h"
 
 #include <cmath>
@@ -13,21 +15,6 @@ namespace {
 
 const char* const EXPECTED_HEADER =
     "id,lokasi,konsentrasi_A,konsentrasi_B,durasi_paparan,kategori_risiko,kelompok_rentan,data_origin,seed";
-
-std::vector<std::string> splitCsv(const std::string& line) {
-    std::vector<std::string> fields;
-    std::size_t start = 0;
-    while (true) {
-        const std::size_t comma = line.find(',', start);
-        if (comma == std::string::npos) {
-            fields.push_back(line.substr(start));
-            break;
-        }
-        fields.push_back(line.substr(start, comma - start));
-        start = comma + 1;
-    }
-    return fields;
-}
 
 bool parseDouble(const std::string& text, double& value) {
     try {
@@ -57,16 +44,6 @@ bool parseInt(const std::string& text, int& value) {
     }
 }
 
-bool isValidLocation(const std::string& value) {
-    return value == "Jalan" || value == "Industri" || value == "Permukiman" ||
-           value == "Taman";
-}
-
-bool isValidRiskCategory(const std::string& value) {
-    return value == "Sangat Rendah" || value == "Rendah" || value == "Sedang" ||
-           value == "Tinggi" || value == "Sangat Tinggi";
-}
-
 } // namespace
 
 LoadResult loadDataset(const std::string& path) {
@@ -94,7 +71,7 @@ LoadResult loadDataset(const std::string& path) {
             continue;
         }
 
-        std::vector<std::string> fields = splitCsv(line);
+        std::vector<std::string> fields = parseCsvLine(line);
         if (fields.size() != 9) {
             result.errors.push_back("Baris " + std::to_string(lineNumber) +
                                     ": jumlah field " +
@@ -171,38 +148,43 @@ LoadResult loadDataset(const std::string& path) {
         if (record.location.empty()) {
             incomplete = true;
             addReason("lokasi kosong");
-        } else if (!isValidLocation(record.location)) {
+        } else if (!data_rules::isValidLocation(record.location)) {
             invalid = true;
             addReason("lokasi tidak dikenal");
         }
 
-        parseDoubleField(fields[2], record.concentrationA, "konsentrasi_A", 0.0,
-                         500.0);
-        parseDoubleField(fields[3], record.concentrationB, "konsentrasi_B", 0.0,
-                         300.0);
-        parseDoubleField(fields[4], record.exposureDuration, "durasi_paparan", 0.0,
-                         24.0);
+        parseDoubleField(fields[2], record.concentrationA, "konsentrasi_A",
+                         data_rules::kMinConcentrationA,
+                         data_rules::kMaxConcentrationA);
+        parseDoubleField(fields[3], record.concentrationB, "konsentrasi_B",
+                         data_rules::kMinConcentrationB,
+                         data_rules::kMaxConcentrationB);
+        parseDoubleField(fields[4], record.exposureDuration, "durasi_paparan",
+                         data_rules::kMinExposureDuration,
+                         data_rules::kMaxExposureDuration);
 
         if (record.riskCategory.empty()) {
             incomplete = true;
             addReason("kategori_risiko kosong");
-        } else if (!isValidRiskCategory(record.riskCategory)) {
+        } else if (!data_rules::isValidRiskCategory(record.riskCategory)) {
             invalid = true;
             addReason("kategori_risiko tidak dikenal");
         }
 
-        parseIntField(fields[6], record.vulnerableCount, "kelompok_rentan", 0,
-                      1000);
+        parseIntField(fields[6], record.vulnerableCount, "kelompok_rentan",
+                      data_rules::kMinVulnerableCount,
+                      data_rules::kMaxVulnerableCount);
 
         if (record.dataOrigin.empty()) {
             incomplete = true;
             addReason("data_origin kosong");
-        } else if (record.dataOrigin != "SYNTHETIC") {
+        } else if (!data_rules::isValidDataOrigin(record.dataOrigin)) {
             invalid = true;
             addReason("data_origin bukan SYNTHETIC");
         }
 
-        parseIntField(fields[8], record.seed, "seed", 0, 2147483647);
+        parseIntField(fields[8], record.seed, "seed", data_rules::kMinSeed,
+                      data_rules::kMaxSeed);
 
         if (invalid) {
             record.status = RecordStatus::Invalid;

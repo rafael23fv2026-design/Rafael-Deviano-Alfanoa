@@ -1,0 +1,103 @@
+Dataset: data/dataset_synthetic.csv
+Total record: 30, VALID: 30
+
+=== K14 Console: Sorting, Searching, Stack, File Handling ===
+1. Tampilkan semua record
+2. Urutkan dan tampilkan ranking (Selection Sort)
+3. Cari berdasarkan ID (Linear Search)
+4. Cari berdasarkan lokasi (Linear Search)
+5. Demonstrasi Call Stack
+6. Simpan dataset ke CSV
+7. Muat dataset dari CSV (transaksional)
+8. Tampilkan riwayat aktivitas (Stack LIFO)
+9. Undo aksi terakhir
+0. Keluar
+Pilih menu: Nama file tujuan [default: data/dataset_saved.csv]: Berhasil menyimpan 30 record ke logs/stage09_smoke_saved.csv.
+
+=== K14 Console: Sorting, Searching, Stack, File Handling ===
+1. Tampilkan semua record
+2. Urutkan dan tampilkan ranking (Selection Sort)
+3. Cari berdasarkan ID (Linear Search)
+4. Cari berdasarkan lokasi (Linear Search)
+5. Demonstrasi Call Stack
+6. Simpan dataset ke CSV
+7. Muat dataset dari CSV (transaksional)
+8. Tampilkan riwayat aktivitas (Stack LIFO)
+9. Undo aksi terakhir
+0. Keluar
+Pilih menu: Nama file CSV yang dimuat [default: data/dataset_saved.csv]: Berhasil memuat 30 record dari logs/stage09_smoke_saved.csv.
+Data aktif sekarang: 30 record, VALID: 30.
+
+=== K14 Console: Sorting, Searching, Stack, File Handling ===
+1. Tampilkan semua record
+2. Urutkan dan tampilkan ranking (Selection Sort)
+3. Cari berdasarkan ID (Linear Search)
+4. Cari berdasarkan lokasi (Linear Search)
+5. Demonstrasi Call Stack
+6. Simpan dataset ke CSV
+7. Muat dataset dari CSV (transaksional)
+8. Tampilkan riwayat aktivitas (Stack LIFO)
+9. Undo aksi terakhir
+0. Keluar
+Pilih menu: Undo aksi terakhir: Muat: logs/stage09_smoke_saved.csv
+Data aktif dipulihkan (30 record).
+
+=== K14 Console: Sorting, Searching, Stack, File Handling ===
+1. Tampilkan semua record
+2. Urutkan dan tampilkan ranking (Selection Sort)
+3. Cari berdasarkan ID (Linear Search)
+4. Cari berdasarkan lokasi (Linear Search)
+5. Demonstrasi Call Stack
+6. Simpan dataset ke CSV
+7. Muat dataset dari CSV (transaksional)
+8. Tampilkan riwayat aktivitas (Stack LIFO)
+9. Undo aksi terakhir
+0. Keluar
+Pilih menu: 
+=== Riwayat Aktivitas (Stack LIFO manual) ===
+Kapasitas: 1/100; aksi terbaru di posisi teratas.
+1. Simpan: logs/stage09_smoke_saved.csv
+
+=== K14 Console: Sorting, Searching, Stack, File Handling ===
+1. Tampilkan semua record
+2. Urutkan dan tampilkan ranking (Selection Sort)
+3. Cari berdasarkan ID (Linear Search)
+4. Cari berdasarkan lokasi (Linear Search)
+5. Demonstrasi Call Stack
+6. Simpan dataset ke CSV
+7. Muat dataset dari CSV (transaksional)
+8. Tampilkan riwayat aktivitas (Stack LIFO)
+9. Undo aksi terakhir
+0. Keluar
+Pilih menu: Nama file CSV yang dimuat [default: data/dataset_saved.csv]: Muat dibatalkan; data aktif tidak berubah.
+- Tidak dapat membuka file: logs/stage09_missing_smoke.csv
+
+=== K14 Console: Sorting, Searching, Stack, File Handling ===
+1. Tampilkan semua record
+2. Urutkan dan tampilkan ranking (Selection Sort)
+3. Cari berdasarkan ID (Linear Search)
+4. Cari berdasarkan lokasi (Linear Search)
+5. Demonstrasi Call Stack
+6. Simpan dataset ke CSV
+7. Muat dataset dari CSV (transaksional)
+8. Tampilkan riwayat aktivitas (Stack LIFO)
+9. Undo aksi terakhir
+0. Keluar
+Pilih menu: 
+=== Riwayat Aktivitas (Stack LIFO manual) ===
+Kapasitas: 2/100; aksi terbaru di posisi teratas.
+1. Muat gagal: logs/stage09_missing_smoke.csv
+2. Simpan: logs/stage09_smoke_saved.csv
+
+=== K14 Console: Sorting, Searching, Stack, File Handling ===
+1. Tampilkan semua record
+2. Urutkan dan tampilkan ranking (Selection Sort)
+3. Cari berdasarkan ID (Linear Search)
+4. Cari berdasarkan lokasi (Linear Search)
+5. Demonstrasi Call Stack
+6. Simpan dataset ke CSV
+7. Muat dataset dari CSV (transaksional)
+8. Tampilkan riwayat aktivitas (Stack LIFO)
+9. Undo aksi terakhir
+0. Keluar
+Pilih menu: 

@@ -1,0 +1,55 @@
+Stage 12 free-tier and publication audit
+Waktu UTC: 2026-12-13T07:18:49Z
+
+Dependency manifest:
+Tidak ada manifest dependency eksternal.
+
+Header yang dipakai source C++:
+algorithm
+cctype
+cmath
+cstddef
+cstdint
+cstdio
+exception
+filesystem
+fstream
+functional
+iomanip
+iosfwd
+iostream
+ostream
+random
+sstream
+string
+unordered_map
+utility
+vector
+
+Semua header adalah standard library/local.
+HASIL: PASS
+
+Pemanggilan jaringan/berbayar pada source C++:
+Tidak ditemukan.
+HASIL: PASS
+
+URL pada file proyek (informasi, bukan bukti deployment):
+Tidak ditemukan di luar dokumen instruksi.
+
+Git remote:
+origin	https://github.com/rafael23fv2026-design/Rafael-Deviano-Alfanoa (fetch)
+origin	https://github.com/rafael23fv2026-design/Rafael-Deviano-Alfanoa (push)
+
+GitHub auth (token disaring):
+github.com
+  ✓ Logged in to github.com account linayeniasih87-hash (GITHUB_TOKEN)
+  - Active account: true
+  - Git operations protocol: https
+gh_auth_status_exit=0
+
+Publication decision:
+explicit_user_approval=NO
+push_commit_performed=NO
+pages_activation_attempted=NO
+WEB_DEMO_URL=NOT VERIFIED
+STATUS=PUBLISH_BLOCKED

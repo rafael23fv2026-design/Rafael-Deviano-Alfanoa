@@ -1,0 +1,30 @@
+Stage 11 negative validation tests
+Waktu UTC: 2026-12-13T07:07:47Z
+
+[bad_count]
+exit=1
+[FAIL] jumlah record tepat 30
+[FAIL] distribusi lokasi 10 Jalan / 8 Industri / 8 Permukiman / 4 Taman
+[FAIL] distribusi risiko 1/4/12/10/3
+Total checks: 49, failures: 3, not_run: 5
+OVERALL: FAIL
+
+[duplicate]
+exit=1
+[FAIL] seluruh ID unik
+[FAIL] ID berurutan K14-001 sampai K14-030
+[FAIL] seluruh record berstatus VALID
+[FAIL] status tidak memuat INVALID/DATA_INCOMPLETE
+Total checks: 49, failures: 4, not_run: 5
+OVERALL: FAIL
+
+[range]
+exit=1
+[FAIL] seluruh nilai berada dalam rentang
+[FAIL] seluruh record berstatus VALID
+[FAIL] status tidak memuat INVALID/DATA_INCOMPLETE
+[FAIL] pasangan tie K14-001/K14-005 konsisten
+[FAIL] min/max konsentrasi A sesuai data dictionary
+Total checks: 49, failures: 5, not_run: 5
+OVERALL: FAIL
+

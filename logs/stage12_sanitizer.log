@@ -1,0 +1,17 @@
+Stage 12 sanitizer final
+Waktu UTC: 2026-12-13T07:17:39Z
+
+[build app ASan+UBSan]
+app_san_build_exit=0
+
+[stage12 parity ASan+UBSan]
+parity_san_build_exit=0
+parity_san_run_exit=0
+parity_sanitizer_findings=NONE
+
+app_san_smoke_exit=0
+app_sanitizer_findings=NONE
+9. Undo aksi terakhir
+10. Kelola data (CRUD Linked List manual)
+0. Keluar
+Pilih menu: 

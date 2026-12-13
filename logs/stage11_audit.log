@@ -1,0 +1,52 @@
+Stage 11 audit validator dan larangan implementasi
+Waktu UTC: 2026-12-13T07:08:18Z
+Alat: grep -RInE
+
+Pola STL terlarang pada source/tools/tests:
+Tidak ditemukan.
+HASIL: PASS
+
+Sorting manual validator:
+55:void selectionSort(std::vector<double>& values) {
+59:            if (values[j] < values[minimum]) {
+64:            std::swap(values[i], values[minimum]);
+
+Median/kuartil/outlier:
+69:double medianSorted(const std::vector<double>& sorted) {
+89:    double lowerFence = 0.0;
+90:    double upperFence = 0.0;
+91:    std::size_t outliers = 0;
+118:    stats.median = medianSorted(values);
+123:    stats.q1 = medianSorted(lower);
+124:    stats.q3 = medianSorted(upper);
+127:    stats.lowerFence = stats.q1 - 1.5 * iqr;
+128:    stats.upperFence = stats.q3 + 1.5 * iqr;
+130:        if (value < stats.lowerFence || value > stats.upperFence) {
+131:            ++stats.outliers;
+143:        if (values[i] < stats.lowerFence || values[i] > stats.upperFence) {
+
+Normalisasi dan max==min:
+194:double normalizeUrgency(double value, double minimum, double maximum) {
+195:    if (maximum == minimum) {
+476:          "tidak ada field numerik dengan max == min");
+511:        normalizeUrgency(50.0, 0.0, 100.0);
+512:    check(almostEqual(normalizeUrgency(0.0, 0.0, 100.0), 0.0),
+516:    check(almostEqual(normalizeUrgency(100.0, 0.0, 100.0), 100.0),
+518:    check(almostEqual(normalizeUrgency(5.0, 5.0, 5.0), 50.0),
+519:          "normalisasi utility: max == min memberi 50");
+520:    check(std::isfinite(normalizeUrgency(5.0, 5.0, 5.0)),
+521:          "normalisasi utility: max == min tidak membagi nol");
+526:            normalizeUrgency(record.concentrationA, statsA.minimum,
+528:            normalizeUrgency(record.concentrationB, statsB.minimum,
+
+Larangan penjumlahan mentah A+B:
+Tidak ditemukan penjumlahan mentah A+B.
+HASIL: PASS
+
+File Python di tools/src/tests:
+Tidak ada file Python.
+HASIL: PASS
+
+Dataset:
+data_rows=30
+sha256=3c6d0d6ad473d5439a6fd866034565007dfbbf358ba80bef6beebbdc1aa17e28

@@ -1,0 +1,63 @@
+Stage 04 audit source dan linked list
+Waktu UTC: 2026-12-13T07:00:51Z
+Alat: grep -RInE
+
+Pola STL terlarang:
+Tidak ditemukan.
+HASIL: PASS
+
+Node manual dan manajemen memori:
+src/candidate_list.h:24:struct Node {
+src/candidate_list.h:26:    Node* next = nullptr;
+src/candidate_list.h:61:    Node* head_ = nullptr;
+src/candidate_list.h:62:    Node* tail_ = nullptr;
+src/candidate_list.cpp:13:    for (const Node* node = other.head_; node != nullptr; node = node->next) {
+src/candidate_list.cpp:27:    : head_(other.head_), tail_(other.tail_), size_(other.size_) {
+src/candidate_list.cpp:28:    other.head_ = nullptr;
+src/candidate_list.cpp:29:    other.tail_ = nullptr;
+src/candidate_list.cpp:36:        head_ = other.head_;
+src/candidate_list.cpp:37:        tail_ = other.tail_;
+src/candidate_list.cpp:39:        other.head_ = nullptr;
+src/candidate_list.cpp:40:        other.tail_ = nullptr;
+src/candidate_list.cpp:47:    return head_ == nullptr;
+src/candidate_list.cpp:55:    return head_;
+src/candidate_list.cpp:59:    return head_;
+src/candidate_list.cpp:77:    for (Node* node = head_; node != nullptr; node = node->next) {
+src/candidate_list.cpp:86:    for (const Node* node = head_; node != nullptr; node = node->next) {
+src/candidate_list.cpp:119:    Node* current = head_;
+src/candidate_list.cpp:129:    if (previous == nullptr && current == tail_) {
+src/candidate_list.cpp:133:    } else if (current == tail_) {
+
+Traversal manual (next):
+13:    for (const Node* node = other.head_; node != nullptr; node = node->next) {
+77:    for (Node* node = head_; node != nullptr; node = node->next) {
+86:    for (const Node* node = head_; node != nullptr; node = node->next) {
+154:    while (node != nullptr) {
+166:    for (const Node* node = head_; node != nullptr; node = node->next) {
+181:    for (const Node* node = head_; node != nullptr; node = node->next) {
+189:    for (const Node* node = head_; node != nullptr; node = node->next) {
+
+Fungsi wajib:
+insert(: ADA
+findById(: ADA
+updateById(: ADA
+removeById(: ADA
+traverse(: ADA
+clear(): ADA
+countValid: ADA
+size(): ADA
+
+Integrasi menu:
+343:bool runCrudMenu(CandidateList& list, std::vector<Record>& records,
+387:            records = list.toRecords();
+450:            records = list.toRecords();
+474:            records = list.toRecords();
+604:    candidates.loadFromRecords(records);
+683:                candidates.loadFromRecords(records);
+697:            candidates.loadFromRecords(records);
+699:        case 10:
+700:            if (!runCrudMenu(candidates, records, history, std::cin,
+
+Dataset dan status linked list saat load:
+dataset_rows=30
+header_fields=9

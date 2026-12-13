@@ -1,0 +1,23 @@
+Stage 10 clean build log (re-run verifikasi)
+Waktu UTC: 2026-12-13T06:42:33Z
+Compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+
+[app]
+app_build_exit=0
+app_stderr_bytes=0
+
+[stage10_tests]
+stage10_tests_build_exit=0
+stage10_tests_stderr_bytes=0
+
+[stage05_tests regression]
+stage05_tests_build_exit=0
+stage05_tests_stderr_bytes=0
+
+[stage09_tests regression]
+stage09_tests_build_exit=0
+stage09_tests_stderr_bytes=0
+
+[generator]
+generator_build_exit=0
+generator_stderr_bytes=0

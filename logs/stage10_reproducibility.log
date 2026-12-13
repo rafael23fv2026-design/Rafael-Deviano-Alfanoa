@@ -1,0 +1,12 @@
+Stage 10 reproducibility check (seed 42, re-run verifikasi)
+Waktu UTC: 2026-12-13T06:43:09Z
+run1_exit=0
+run2_exit=0
+run1_lines=31
+run2_lines=31
+dataset_lines=31
+3c6d0d6ad473d5439a6fd866034565007dfbbf358ba80bef6beebbdc1aa17e28  /tmp/opencode/k14_seed42_run1.csv
+3c6d0d6ad473d5439a6fd866034565007dfbbf358ba80bef6beebbdc1aa17e28  /tmp/opencode/k14_seed42_run2.csv
+3c6d0d6ad473d5439a6fd866034565007dfbbf358ba80bef6beebbdc1aa17e28  data/dataset_synthetic.csv
+run1_vs_run2: IDENTICAL
+generated_vs_repo_dataset: IDENTICAL

@@ -1,0 +1,3 @@
+STATUS: NOT VERIFIED
+URL: (none)
+REASON: Tahap 12 belum final; modul M1/M2/S dan parity skor web-vs-C++17 belum tersedia, demo web baru diuji sebagai file statis lokal, dan publikasi GitHub Pages belum mendapat persetujuan eksplisit pengguna. Tidak ada URL yang dikarang.

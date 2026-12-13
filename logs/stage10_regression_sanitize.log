@@ -1,0 +1,22 @@
+Stage 10 regression and sanitizer logs (re-run verifikasi)
+Waktu UTC: 2026-12-13T06:42:57Z
+
+[stage05_tests]
+stage05_run_exit=0
+
+Total checks: 39, failures: 0
+OVERALL: PASS
+
+[stage09_tests]
+stage09_run_exit=0
+
+Total checks: 48, failures: 0
+OVERALL: PASS
+
+[stage10 ASan+UBSan]
+san_build_exit=0
+san_run_exit=0
+
+Total checks: 69, failures: 0
+OVERALL: PASS
+sanitizer_findings=NONE

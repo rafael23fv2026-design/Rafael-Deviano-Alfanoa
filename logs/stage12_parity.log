@@ -1,0 +1,48 @@
+Stage 12 parity test log
+Waktu UTC: 2026-12-13T07:18:56Z
+Cakupan: subset yang sudah ada di C++17 (dataset/status/pencarian/sorting prioritas sementara).
+M1/M2/S: NOT RUN karena modul C++17 belum ada.
+
+=== C++17 ===
+dataset_records=30
+dataset_valid=30
+search_K14-011_found=1 comparisons=11
+search_K14-999_found=0 comparisons=30
+location_industri=8 comparisons=30
+location_TAMAN=4 comparisons=30
+priority_K14-004=0.00
+priority_K14-011=100.00
+ranking_count=30
+ranking_first=K14-011
+ranking_last=K14-004
+tie_K14-001_before_K14-005=1
+status_missing_duration=DATA_INCOMPLETE
+status_out_of_range=INVALID
+duplicate_invalid_count=2
+
+=== Web JavaScript ===
+dataset_records=30
+dataset_valid=30
+search_K14-011_found=1 comparisons=11
+search_K14-999_found=0 comparisons=30
+location_industri=8 comparisons=30
+location_TAMAN=4 comparisons=30
+priority_K14-004=0.00
+priority_K14-011=100.00
+ranking_count=30
+ranking_first=K14-011
+ranking_last=K14-004
+tie_K14-001_before_K14-005=1
+status_missing_duration=DATA_INCOMPLETE
+status_out_of_range=INVALID
+duplicate_invalid_count=2
+
+=== Diff (harus kosong) ===
+diff_exit=0
+
+dataset_hash_main=3c6d0d6ad473d5439a6fd866034565007dfbbf358ba80bef6beebbdc1aa17e28
+dataset_hash_web=3c6d0d6ad473d5439a6fd866034565007dfbbf358ba80bef6beebbdc1aa17e28
+dataset_copy_identical_exit=0
+js_syntax_check:
+web_app_js_syntax_exit=0
+parity_js_syntax_exit=0

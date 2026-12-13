@@ -1,0 +1,14 @@
+Stage 09 forbidden STL / fake CallStack audit
+Waktu UTC: 2026-12-13T06:24:23Z
+Alat: grep -RInE (rg tidak tersedia di environment)
+
+Pola kode: std::sort(, std::find(, std::list<, std::stack<
+Tidak ditemukan pola terlarang.
+HASIL: PASS
+
+Pola struktur CallStack buatan:
+Tidak ditemukan CallStack palsu.
+HASIL: PASS
+
+Stack data aplikasi: src/history_stack.h (array tetap, top index).
+Call Stack runtime: src/call_trace.cpp (pemanggilan fungsi C++ nyata).

@@ -1,0 +1,100 @@
+Stage 11 validator run (dataset default)
+Waktu UTC: 2026-12-13T07:08:01Z
+
+Validator data dan statistik Tahap 11
+Dataset: data/dataset_synthetic.csv
+
+=== Struktur dan Validasi ===
+[PASS] header file dapat dibaca
+[PASS] header sesuai urutan 9 kolom
+[PASS] dataset dapat dimuat
+[PASS] tidak ada error parsing/validasi loader
+[PASS] jumlah record tepat 30
+[PASS] semua ID tidak kosong
+[PASS] seluruh ID unik
+[PASS] ID berurutan K14-001 sampai K14-030
+[PASS] tipe numerik finite (bukan NaN/inf)
+[PASS] seluruh nilai berada dalam rentang
+[PASS] enum lokasi dan kategori risiko dikenali
+[PASS] data_origin SYNTHETIC dan seed 42 konsisten
+[PASS] seluruh record berstatus VALID
+[PASS] status tidak memuat INVALID/DATA_INCOMPLETE
+[PASS] record VALID tidak memiliki alasan status
+[PASS] record non-VALID selalu memiliki alasan status (vakum benar)
+[PASS] distribusi lokasi 10 Jalan / 8 Industri / 8 Permukiman / 4 Taman
+[PASS] distribusi risiko 1/4/12/10/3
+[PASS] edge bawah K14-004 sesuai data dictionary
+[PASS] edge atas K14-011 sesuai data dictionary
+[PASS] pasangan tie K14-001/K14-005 konsisten
+[PASS] min/max konsentrasi A sesuai data dictionary
+[PASS] min/max konsentrasi B sesuai data dictionary
+[PASS] min/max durasi sesuai data dictionary
+[PASS] min/max kelompok rentan sesuai data dictionary
+[PASS] tidak ada field numerik dengan max == min
+
+=== Statistik Deskriptif (n=30) ===
+Field                 n        min        max       mean     median         Q1         Q3     stddev   outlier
+konsentrasi_A        30     8.4000   496.8000   277.7353   273.3500   230.5500   345.9800    96.9522         1
+konsentrasi_B        30     4.7500   298.2000   164.4500   165.8350   108.5900   208.2400    64.2877         0
+durasi_paparan       30     0.6000    23.9000    12.6183    13.4550     9.5900    14.6600     4.8747         2
+kelompok_rentan      30     8.0000   992.0000   554.8000   530.0000   462.0000   684.0000   196.6966         1
+skor_risiko          30     0.0000   100.0000    58.3333    50.0000    50.0000    75.0000    23.5702         1
+
+Outlier IQR (di luar Q1-1.5*IQR sampai Q3+1.5*IQR):
+  konsentrasi_A: K14-004 
+  konsentrasi_B: tidak ada
+  durasi_paparan: K14-004 K14-011 
+  kelompok_rentan: K14-004 
+  skor_risiko: K14-004 
+
+=== Frekuensi Kategori ===
+Lokasi: Jalan=10, Industri=8, Permukiman=8, Taman=4
+Risiko: Sangat Rendah=1, Rendah=4, Sedang=12, Tinggi=10, Sangat Tinggi=3
+Status: VALID=30, DATA_INCOMPLETE=0, INVALID=0
+[PASS] normalisasi utility: nilai minimum menjadi 0
+[PASS] normalisasi utility: nilai tengah menjadi 50
+[PASS] normalisasi utility: nilai maksimum menjadi 100
+[PASS] normalisasi utility: max == min memberi 50
+[PASS] normalisasi utility: max == min tidak membagi nol
+[PASS] normalisasi terpisah A, B, durasi, rentan berada di 0-100
+[PASS] rentang/unit A dan B terpisah (max A > max B)
+[INFO] Konsentrasi A dan B tidak dijumlahkan mentah; korelasi memakai masing-masing skala.
+
+=== Hubungan Variabel (karakteristik sintetis) ===
+corr(A,B)=0.929277, corr(A,durasi)=0.810973, corr(B,durasi)=0.792762
+corr(risiko,A)=0.959739, corr(risiko,B)=0.881990, corr(risiko,durasi)=0.830867, corr(risiko,rentan)=0.959122
+[PASS] korelasi A-B positif kuat (> 0.8)
+[PASS] korelasi A-B tidak sempurna
+[PASS] korelasi A-durasi positif
+[PASS] korelasi B-durasi positif
+[PASS] korelasi risiko-A positif
+[PASS] korelasi risiko-B positif
+[PASS] korelasi risiko-durasi positif
+[PASS] korelasi risiko-rentan positif
+
+=== Rata-rata per Lokasi ===
+Lokasi          n          A          B     durasi     rentan     risiko
+Jalan          10 291.097000 173.117000  12.877000 561.600000  60.000000
+Industri        8 360.752500 221.528750  16.205000 733.375000  78.125000
+Permukiman      8 243.171250 140.946250  12.176250 505.250000  53.125000
+Taman           4 147.425000  75.632500   5.682500 279.750000  25.000000
+[PASS] rata-rata Jalan/Industri > Permukiman/Taman untuk A
+[PASS] rata-rata Jalan/Industri > Permukiman/Taman untuk B
+[PASS] rata-rata Jalan/Industri > Permukiman/Taman untuk durasi
+[PASS] rata-rata Jalan/Industri > Permukiman/Taman untuk rentan
+[PASS] rata-rata Jalan/Industri > Permukiman/Taman untuk risiko
+
+=== Bobot Baseline dan Sensitivitas ===
+[PASS] bobot M1 baseline berjumlah 100
+[PASS] bobot M2 baseline berjumlah 100
+[PASS] bobot akhir baseline berjumlah 100
+[NOT RUN] konsistensi turunan M1/M2/S belum dapat diperiksa (Tahap 06-08 belum ada)
+[NOT RUN] ringkasan skor M1 belum dapat dihitung (Tahap 06 belum ada)
+[NOT RUN] ringkasan skor M2 belum dapat dihitung (Tahap 07 belum ada)
+[NOT RUN] ringkasan skor akhir S belum dapat dihitung (Tahap 08 belum ada)
+[NOT RUN] analisis sensitivitas bobot WHAT-IF belum dapat dijalankan tanpa M1/M2
+
+Total checks: 49, failures: 0, not_run: 5
+OVERALL: PASS (PARTIAL; 5 item NOT RUN)
+
+sha256_dataset=3c6d0d6ad473d5439a6fd866034565007dfbbf358ba80bef6beebbdc1aa17e28
