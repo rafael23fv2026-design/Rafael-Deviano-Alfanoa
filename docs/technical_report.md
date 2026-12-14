@@ -1,6 +1,6 @@
 # Laporan Teknis — K14 Pemantauan Polusi Udara dan Analisis Risiko
 
-> Status Tahap 12: **SEBAGIAN / PUBLISH_BLOCKED**. Dokumentasi, audit, build/test, dan demo web statis sudah dibuat. M1/M2/S, ranking final, parity skor web-vs-C++, dan deployment GitHub Pages belum selesai.
+> Status Tahap 12: **SEBAGIAN / PUBLISH_BLOCKED**. Dokumentasi, audit, build/test, dan demo web statis sudah dibuat. Modul M1/M2 lolos unit test terpisah, tetapi belum terintegrasi ke menu/aplikasi; ranking final, parity skor web-vs-C++, dan deployment GitHub Pages belum selesai.
 > Semua data dan kategori adalah simulasi UAS, bukan data sensor, diagnosis, kebijakan resmi, atau bukti empiris.
 
 ## 1. Masalah dan kebutuhan
@@ -24,10 +24,10 @@ Pemantauan polusi udara membutuhkan cara yang konsisten untuk:
 | FR-01 | Menu console C++17 | **PASS** |
 | FR-02 | Dataset 30 record seed 42 | **PASS** |
 | FR-03 | Validasi status record | **PASS** |
-| FR-04 | Perhitungan M1 | **NOT RUN** |
-| FR-05 | Perhitungan M2 | **NOT RUN** |
-| FR-06 | Skor akhir `S` | **NOT RUN** |
-| FR-07 | Sorting manual dan ranking | **PASS untuk prioritas sementara; ranking final NOT RUN** |
+| FR-04 | Perhitungan M1 | **PASS pada unit test modul (`tests/stage06_tests.cpp` 64/64); belum terintegrasi menu** |
+| FR-05 | Perhitungan M2 | **PASS pada unit test modul (`tests/stage07_tests.cpp` 57/57); belum terintegrasi menu** |
+| FR-06 | Skor akhir `S` | **NOT RUN** pada aplikasi/menu (integrasi Tahap 08 belum ada) |
+| FR-07 | Sorting manual dan ranking | **PASS untuk prioritas sementara; ranking final `S` NOT RUN** |
 | FR-08 | Searching manual | **PASS** |
 | FR-09 | Linked list dan CRUD | **PASS** |
 | FR-10 | Stack LIFO dan riwayat | **PASS** |
@@ -49,7 +49,7 @@ Dokumen lengkap: `docs/design.md`.
 | Proses | Parse CSV → validasi status → tampilkan/pencarian/CRUD → ranking prioritas sementara → riwayat Stack → simpan/muat → jejak Call Stack. |
 | Output | Tabel record, status dan alasan, hasil pencarian, ranking prioritas, riwayat, file CSV, jejak fungsi. |
 
-### 2.2 IPO M1 dan M2 (rancangan, belum dieksekusi)
+### 2.2 IPO M1 dan M2 (modul teruji terpisah; belum terintegrasi menu)
 
 ```text
 M1 = 0.50 × S_A + 0.30 × S_B + 0.20 × S_lokasi
@@ -83,17 +83,17 @@ Linked list memakai alokasi `new Node` dan dealokasi bertahap; destructor, `clea
 
 | Komponen | Bobot | Rubrik/metode | Status |
 |---|---:|---|---|
-| M1 — Konsentrasi A | 50% | Normalisasi URGENCY terpisah | **NOT RUN** |
-| M1 — Konsentrasi B | 30% | Normalisasi URGENCY terpisah | **NOT RUN** |
-| M1 — Lokasi | 20% | Jalan 75; Industri 100; Permukiman 60; Taman 25 | **NOT RUN** |
-| M2 — Indeks paparan | 40% | 0.5 rata-rata skor A/B + 0.5 skor durasi | **NOT RUN** |
-| M2 — Kategori risiko | 35% | 0/25/50/75/100 | **NOT RUN** |
-| M2 — Kelompok rentan | 25% | Normalisasi URGENCY | **NOT RUN** |
-| Skor akhir | — | `S = 0.50M1 + 0.50M2` | **NOT RUN** |
+| M1 — Konsentrasi A | 50% | Normalisasi URGENCY terpisah | **PASS (unit test)** |
+| M1 — Konsentrasi B | 30% | Normalisasi URGENCY terpisah | **PASS (unit test)** |
+| M1 — Lokasi | 20% | Jalan 75; Industri 100; Permukiman 60; Taman 25 | **PASS (unit test)** |
+| M2 — Indeks paparan | 40% | 0.5 rata-rata skor A/B + 0.5 skor durasi | **PASS (unit test)** |
+| M2 — Kategori risiko | 35% | 0/25/50/75/100 | **PASS (unit test)** |
+| M2 — Kelompok rentan | 25% | Normalisasi URGENCY | **PASS (unit test)** |
+| Skor akhir | — | `S = 0.50M1 + 0.50M2` | **NOT RUN** pada app/menu |
 
 Jumlah bobot M1 = 100%, M2 = 100%, dan bobot akhir = 100%. Batas numerik masih asumsi desain sementara (A-02); cakupan normalisasi hanya record `VALID` masih menunggu konfirmasi (A-03).
 
-Implementasi saat ini hanya memiliki prioritas sementara Tahap 05: nilai ordinal kategori risiko (0/25/50/75/100) dan tie-break ID menaik. Nilai ini **bukan** M1, M2, atau `S`.
+Modul M1 dan M2 tersedia sebagai source/unit test terpisah (`src/m1.*`, `src/m2.*`, `tests/stage06_tests.cpp`, `tests/stage07_tests.cpp`) dengan 64 dan 57 pemeriksaan PASS. Namun menu/aplikasi utama saat ini masih hanya memiliki prioritas sementara Tahap 05: nilai ordinal kategori risiko (0/25/50/75/100) dan tie-break ID menaik. Nilai prioritas ini **bukan** M1, M2, atau `S`.
 
 ## 5. Generator data
 
@@ -149,6 +149,8 @@ Log utama: `logs/stage12_build_test.log`, `logs/stage12_sanitizer.log`, `logs/st
 | Build stage04/05/09/10/parity/generator/validator | **PASS**, exit 0, tanpa warning |
 | Harness Tahap 04 | **99 PASS, 0 FAIL** |
 | Harness Tahap 05 | **39 PASS, 0 FAIL** |
+| Harness Tahap 06 (M1) | **64 PASS, 0 FAIL** |
+| Harness Tahap 07 (M2) | **57 PASS, 0 FAIL** |
 | Harness Tahap 09 | **48 PASS, 0 FAIL** |
 | Harness Tahap 10 | **69 PASS, 0 FAIL** |
 | Test plan Tahap 10 | **35 PASS, 5 NOT RUN, 0 FAIL** |
@@ -162,7 +164,7 @@ Log utama: `logs/stage12_build_test.log`, `logs/stage12_sanitizer.log`, `logs/st
 | Audit free-tier | **PASS**; hanya standard library, tanpa dependency/layanan berbayar |
 | HTTP serve demo statis | **PASS**; index/style/app/dataset dapat diambil |
 | Rendering browser visual | **NOT RUN**; tidak ada uji browser otomatis |
-| M1/M2/S dan parity skor | **NOT RUN**; modul belum ada |
+| Skor akhir `S` dan parity skor M1/M2/S | **NOT RUN**; belum terintegrasi di app/menu dan demo web |
 
 `NOT RUN` bukan klaim lulus. TP-33/34/35/36/37 Tahap 10 tetap `NOT RUN`; TP-37 parity skor juga belum terpenuhi.
 
@@ -186,14 +188,14 @@ Korelasi dan perbedaan lokasi adalah karakteristik sintetis, bukan bukti empiris
 - Demo: `web/index.html`, `web/style.css`, `web/app.js`, `web/dataset_synthetic.csv`.
 - Demo statis; tidak menjalankan binary C++17 dan tidak memiliki backend.
 - Fitur: tabel 30 record, status, pencarian ID/lokasi, Selection Sort prioritas, validasi input.
-- Skor M1/M2/S **tidak dihitung** di web karena modul C++17 belum ada.
+- Skor M1/M2/S **tidak dihitung** di web karena integrasi/ranking final belum ada pada jalur aplikasi.
 - `TEST_PARITY.md` mencatat 15 vector subset yang sama (dataset/status/pencarian/sorting prioritas) dengan diff 0; parity skor **NOT RUN**.
 - `WEB_DEMO_URL.txt` berisi `NOT VERIFIED`; tidak ada URL palsu.
 - Status publikasi: `PUBLISH_BLOCKED`; belum ada persetujuan eksplisit, commit, push, atau aktivasi Pages.
 
 ## 11. Keterbatasan
 
-1. M1, M2, dan `S` belum diimplementasikan; ranking final belum ada.
+1. `S` belum terintegrasi ke app/menu; ranking final belum ada (M1/M2 hanya unit test terpisah).
 2. Demo web belum memenuhi syarat perhitungan skor dan parity skor.
 3. Batas numerik final dan cakupan normalisasi masih menunggu keputusan.
 4. Dataset hanya satu skenario seed 42 dengan 30 record; tidak untuk generalisasi statistik.
@@ -203,9 +205,9 @@ Korelasi dan perbedaan lokasi adalah karakteristik sintetis, bukan bukti empiris
 
 ## 12. Rekomendasi
 
-1. Selesaikan Tahap 06 (M1), 07 (M2), dan 08 (integrasi `S`/ranking final) sebelum menyatakan proyek final.
-2. Bekukan batas numerik dan cakupan normalisasi sebelum implementasi skor.
-3. Setelah M1/M2/S tersedia, tambahkan perhitungan yang sama ke `web/app.js`, perluas `TEST_PARITY.md`, dan jalankan minimal 5 vector skor/ranking.
+1. Selesaikan Tahap 08 (integrasi `S`/ranking final dari modul M1/M2 yang sudah teruji) sebelum menyatakan proyek final.
+2. Bekukan batas numerik dan cakupan normalisasi sebelum integrasi skor.
+3. Setelah `S` tersedia di app/menu, tambahkan perhitungan yang sama ke `web/app.js`, perluas `TEST_PARITY.md`, dan jalankan minimal 5 vector skor/ranking.
 4. Jalankan render Mermaid dan uji browser visual.
 5. Minta persetujuan publikasi eksplisit, audit secret ulang, lalu commit/push dan aktifkan Pages hanya bila aman dan gratis.
 6. Isi `WEB_DEMO_URL.txt` hanya setelah URL benar-benar aktif dan diuji tanpa login.

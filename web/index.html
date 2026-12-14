@@ -17,7 +17,7 @@
     <section class="notice" aria-labelledby="status-title">
       <h2 id="status-title">Status demo</h2>
       <p><strong>Demo ini bukan eksekusi binary C++17.</strong> GitHub Pages hanya menyajikan HTML/CSS/JavaScript. Program C++17 di repository tetap implementasi utama dan harus diuji di Codespaces.</p>
-      <p class="warning"><strong>M1/M2/S belum tersedia.</strong> Tahap 06–08 belum diimplementasikan, sehingga demo ini tidak menghitung skor akhir atau ranking final. Ranking di bawah adalah <em>prioritas sementara</em> dari rubrik kategori risiko (Tahap 05).</p>
+      <p class="warning"><strong>M1/M2/S belum terintegrasi di demo ini.</strong> Modul M1/M2 lolos unit test terpisah, tetapi <code>S</code> dan ranking final belum tersedia di menu/aplikasi. Ranking di bawah adalah <em>prioritas sementara</em> dari rubrik kategori risiko (Tahap 05).</p>
     </section>
 
     <section aria-labelledby="dataset-title">
@@ -144,8 +144,8 @@
     <section aria-labelledby="score-title">
       <h2 id="score-title">Perhitungan M1/M2/S</h2>
       <div class="card warning-card">
-        <p><strong>NOT RUN.</strong> Perhitungan M1, M2, dan <code>S = 0.50M1 + 0.50M2</code> belum diimplementasikan pada program C++17 (Tahap 06–08). Demo ini tidak menampilkan angka skor agar tidak memberikan hasil yang menyesatkan.</p>
-        <p>Setelah modul C++17 tersedia, demo web dan <code>TEST_PARITY.md</code> harus diperbarui dan diuji ulang.</p>
+        <p><strong>NOT RUN pada demo/menu.</strong> Modul M1/M2 sudah diuji terpisah, tetapi <code>S = 0.50M1 + 0.50M2</code> belum terintegrasi ke aplikasi/menu dan demo ini tidak menampilkan angka skor agar tidak menyesatkan.</p>
+        <p>Setelah integrasi Tahap 08 tersedia, demo web dan <code>TEST_PARITY.md</code> harus diperbarui dan diuji ulang.</p>
       </div>
     </section>
 
@@ -154,7 +154,7 @@
       <ul>
         <li>Demo statis tidak menjalankan binary C++17 dan tidak memiliki backend.</li>
         <li>Dataset 30 record seluruhnya sintetis; hasil bukan bukti empiris, diagnosis, atau standar resmi.</li>
-        <li>Ranking yang ditampilkan bukan ranking akhir karena M1/M2/S belum ada.</li>
+        <li>Ranking yang ditampilkan bukan ranking akhir karena <code>S</code> belum terintegrasi di menu/demo.</li>
         <li>Demo belum dideploy; URL GitHub Pages belum diverifikasi.</li>
       </ul>
     </section>

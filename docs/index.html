@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K14 — Demo Statis Pemantauan Polusi Udara</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="kicker">Kelompok K14</p>
+    <h1>Pemantauan Polusi Udara dan Analisis Risiko</h1>
+    <p class="subtitle">Demo web statis untuk melihat dataset sintetis, validasi, pencarian, dan ranking prioritas sementara.</p>
+  </header>
+
+  <main>
+    <section class="notice" aria-labelledby="status-title">
+      <h2 id="status-title">Status demo</h2>
+      <p><strong>Demo ini bukan eksekusi binary C++17.</strong> GitHub Pages hanya menyajikan HTML/CSS/JavaScript. Program C++17 di repository tetap implementasi utama dan harus diuji di Codespaces.</p>
+      <p class="warning"><strong>M1/M2/S belum terintegrasi di demo ini.</strong> Modul M1/M2 lolos unit test terpisah, tetapi <code>S</code> dan ranking final belum tersedia di menu/aplikasi. Ranking di bawah adalah <em>prioritas sementara</em> dari rubrik kategori risiko (Tahap 05).</p>
+    </section>
+
+    <section aria-labelledby="dataset-title">
+      <div class="section-heading">
+        <h2 id="dataset-title">Dataset sintetis (30 record)</h2>
+        <p id="dataset-summary" class="muted">Memuat data...</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Lokasi</th>
+              <th>A</th>
+              <th>B</th>
+              <th>Durasi</th>
+              <th>Risiko</th>
+              <th>Rentan</th>
+              <th>Status</th>
+              <th>Prioritas</th>
+            </tr>
+          </thead>
+          <tbody id="dataset-body"></tbody>
+        </table>
+      </div>
+      <p class="muted">Semua record pada dataset utama berstatus VALID. Data sepenuhnya fiktif dan tidak memuat identitas nyata.</p>
+    </section>
+
+    <section aria-labelledby="ranking-title">
+      <div class="section-heading">
+        <h2 id="ranking-title">Ranking prioritas sementara</h2>
+        <button type="button" id="sort-button">Urutkan dengan Selection Sort manual</button>
+      </div>
+      <p class="muted">Urutan: prioritas menurun, lalu ID menaik. Skor 0/25/50/75/100 berasal dari kategori risiko, bukan M1/M2/S final.</p>
+      <p id="ranking-status" class="muted" aria-live="polite"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Peringkat</th>
+              <th>ID</th>
+              <th>Lokasi</th>
+              <th>Risiko</th>
+              <th>Prioritas</th>
+            </tr>
+          </thead>
+          <tbody id="ranking-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="search-title">
+      <h2 id="search-title">Pencarian manual (Linear Search)</h2>
+      <div class="grid two">
+        <form id="search-id-form" class="card">
+          <h3>Cari berdasarkan ID</h3>
+          <label for="search-id">ID</label>
+          <input id="search-id" name="search-id" type="text" placeholder="K14-011" autocomplete="off">
+          <button type="submit">Cari ID</button>
+          <p id="search-id-result" class="result" aria-live="polite"></p>
+        </form>
+        <form id="search-location-form" class="card">
+          <h3>Cari berdasarkan lokasi</h3>
+          <label for="search-location">Lokasi</label>
+          <input id="search-location" name="search-location" type="text" placeholder="Industri" autocomplete="off">
+          <button type="submit">Cari lokasi</button>
+          <p id="search-location-result" class="result" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section aria-labelledby="validation-title">
+      <h2 id="validation-title">Laboratorium validasi input</h2>
+      <p class="muted">Uji status <code>VALID</code>, <code>DATA_INCOMPLETE</code>, dan <code>INVALID</code> dengan aturan yang sama seperti loader C++17. Data di sini tidak mengubah dataset utama.</p>
+      <form id="validation-form" class="card grid-form">
+        <div>
+          <label for="v-id">ID</label>
+          <input id="v-id" type="text" value="K14-031" autocomplete="off">
+        </div>
+        <div>
+          <label for="v-location">Lokasi</label>
+          <select id="v-location">
+            <option>Jalan</option>
+            <option>Industri</option>
+            <option>Permukiman</option>
+            <option>Taman</option>
+            <option value="">(kosong / tidak dikenal)</option>
+          </select>
+        </div>
+        <div>
+          <label for="v-a">Konsentrasi A</label>
+          <input id="v-a" type="text" value="250.00" autocomplete="off">
+        </div>
+        <div>
+          <label for="v-b">Konsentrasi B</label>
+          <input id="v-b" type="text" value="150.00" autocomplete="off">
+        </div>
+        <div>
+          <label for="v-duration">Durasi paparan</label>
+          <input id="v-duration" type="text" value="12.00" autocomplete="off">
+        </div>
+        <div>
+          <label for="v-risk">Kategori risiko</label>
+          <select id="v-risk">
+            <option>Sangat Rendah</option>
+            <option>Rendah</option>
+            <option>Sedang</option>
+            <option>Tinggi</option>
+            <option>Sangat Tinggi</option>
+            <option value="">(kosong / tidak dikenal)</option>
+          </select>
+        </div>
+        <div>
+          <label for="v-vulnerable">Kelompok rentan</label>
+          <input id="v-vulnerable" type="text" value="500" autocomplete="off">
+        </div>
+        <div class="form-actions">
+          <button type="submit">Validasi input</button>
+        </div>
+      </form>
+      <p id="validation-result" class="result" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="score-title">
+      <h2 id="score-title">Perhitungan M1/M2/S</h2>
+      <div class="card warning-card">
+        <p><strong>NOT RUN pada demo/menu.</strong> Modul M1/M2 sudah diuji terpisah, tetapi <code>S = 0.50M1 + 0.50M2</code> belum terintegrasi ke aplikasi/menu dan demo ini tidak menampilkan angka skor agar tidak menyesatkan.</p>
+        <p>Setelah integrasi Tahap 08 tersedia, demo web dan <code>TEST_PARITY.md</code> harus diperbarui dan diuji ulang.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="limits-title">
+      <h2 id="limits-title">Batasan dan keterlambatan yang jujur</h2>
+      <ul>
+        <li>Demo statis tidak menjalankan binary C++17 dan tidak memiliki backend.</li>
+        <li>Dataset 30 record seluruhnya sintetis; hasil bukan bukti empiris, diagnosis, atau standar resmi.</li>
+        <li>Ranking yang ditampilkan bukan ranking akhir karena <code>S</code> belum terintegrasi di menu/demo.</li>
+        <li>Demo belum dideploy; URL GitHub Pages belum diverifikasi.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>K14 — Proyek simulasi UAS. Source C++17 dan dokumentasi berada di repository.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 # PROGRESS — K14 Pemantauan Polusi Udara dan Analisis Risiko
 
 > Diperbarui berdasarkan bukti aktual. Tidak ada klaim build/test tanpa log.
-> Tahap aktif: **Tahap 11 (selesai parsial, menunggu pemeriksaan pengguna)**. Validasi dan statistik PASS; 5 item `NOT RUN`. Tahap 06–08 masih terbuka; pengujian M1/M2/S dan sensitivitas belum dapat dijalankan.
+> Tahap aktif: **Tahap 12 (dokumentasi/demo/audit final; sebagian, menunggu persetujuan publikasi)**. Modul M1/M2 lolos unit test terpisah; integrasi `S`/ranking final Tahap 08 belum ada, sehingga parity skor dan URL Pages tetap `NOT RUN`/`PUBLISH_BLOCKED`.
 > FULL STOP berlaku jika Big Pickle/kuota gratis bermasalah.
 
 ## 1. Ringkasan status
@@ -13,37 +13,44 @@
 | Tahap 03 — generator 30 data sintetis | **SELESAI** | `tools/generate_data.cpp`, `data/dataset_synthetic.csv`, `docs/data_dictionary.md`, log Tahap 03 |
 | Tahap 04 — pointer/linked list/CRUD | **SELESAI** | `src/candidate_list.*`, `src/data_rules.h`, menu CRUD 10, `tests/stage04_tests.cpp`; 99 test PASS, sanitizer bersih; lihat `docs/pointer_linked_list.md`. |
 | Tahap 05 — sorting/searching/call stack | **SELESAI (modul mandiri)** | `src/`, `tests/stage05_tests.cpp`, `docs/algorithm_notes.md`; 39 test PASS; ranking masih sementara. |
+| Tahap 06 — implementasi M1 | **SELESAI (modul + test)** | `src/m1.h`, `src/m1.cpp`, `tests/stage06_tests.cpp`, `docs/m1_method.md`; 64 test PASS; belum integrasi menu. |
+| Tahap 07 — implementasi M2 | **SELESAI (modul + test)** | `src/m2.h`, `src/m2.cpp`, `tests/stage07_tests.cpp`, `docs/m2_method.md`; 57 test PASS; belum integrasi menu. |
 | Tahap 09 — stack/riwayat/file handling | **SELESAI** | `src/history_stack.*`, `src/csv_utils.h`, `src/file_io.*`, menu simpan/muat/riwayat/undo, `tests/stage09_tests.cpp`, `docs/stack_file_handling.md`; 48 test PASS. |
 | Tahap 10 — pengujian fungsional/algoritma | **SELESAI (35 PASS, 5 NOT RUN, 0 FAIL)** | `docs/test_plan.md`, `tests/stage10_tests.cpp`; 69 pemeriksaan PASS; CRUD/pointer kini PASS lewat Tahap 04; M1/M2/S/web masih `NOT RUN`. |
 | Tahap 11 — validasi, statistik, sensitivitas | **SELESAI PARSIAL (49 PASS, 0 FAIL, 5 NOT RUN)** | `tools/validate_data.cpp`, `docs/validation_report.md`, log Tahap 11; validasi/statistik/korelasi/outlier PASS; M1/M2/S dan WHAT-IF `NOT RUN`. |
 | Aplikasi utama C++17 | **SEBAGIAN (Tahap 04 + 05 + 09)** | Menu sorting/searching/call stack, CRUD linked list, simpan/muat CSV transaksional, riwayat Stack LIFO, dan undo; M1/M2/S masih belum ada. |
 | Build generator C++ | **PASS** | `g++ -std=c++17 -Wall -Wextra -pedantic` exit 0, tanpa diagnostic; lihat `logs/stage03_checks.log`, `logs/stage10_build.log` |
 | Build aplikasi Tahap 04 + 05 + 09 | **PASS** | `logs/stage04_build.log`, `logs/stage05_build.log`, `logs/stage09_build.log`, `logs/stage11_build.log`; app dan semua test exit 0 tanpa diagnostic. |
-| Uji fungsional aplikasi | **SEBAGIAN** | Smoke Tahap 04/05/09/10 PASS; fitur M1/M2/S Tahap 06–08 `NOT RUN`. |
+| Uji fungsional aplikasi | **SEBAGIAN** | Smoke Tahap 04/05/09/10 PASS; modul M1 (64 PASS) dan M2 (57 PASS) lulus unit test terpisah; integrasi menu/S Tahap 08 `NOT RUN`. |
 | Validasi dataset generator | **PASS** | 30 baris, ID unik, rentang/enum valid, 4 lokasi, 5 kategori risiko, tie pair, reproducible; lihat log. |
 | Unit test Tahap 05 | **PASS** | 39 pemeriksaan, 0 gagal; ASan+UBSan PASS; lihat `logs/stage05_tests.log` dan `logs/stage05_sanitize.log`. |
 | Unit test Tahap 09 | **PASS** | 48 pemeriksaan, 0 gagal; ASan+UBSan PASS; lihat `logs/stage09_tests.log` dan `logs/stage09_sanitize.log`. |
 | Unit test Tahap 10 | **PASS** | 69 pemeriksaan, 0 gagal; ASan+UBSan PASS; lihat `logs/stage10_tests.log`, `logs/stage10_regression_sanitize.log`. |
 | Validator data Tahap 11 | **PASS (partial)** | 49 pemeriksaan PASS, 0 FAIL, 5 `NOT RUN`; 3 fixture negatif ditolak; ASan+UBSan bersih; lihat `logs/stage11_validation.log`, `logs/stage11_negative_tests.log`, `logs/stage11_regression_sanitizer.log`. |
 | Test plan Tahap 10 | **PASS (dengan NOT RUN tercatat)** | 35 PASS, 5 NOT RUN, 0 FAIL; `docs/test_plan.md`; `NOT RUN` hanya untuk M1/M2/S/parity web. |
-| Publikasi repository/pages | **PUBLISH_BLOCKED** | Belum ada persetujuan eksplisit pengguna; tidak ada push/commit. |
+| Unit test Tahap 06 (M1) | **PASS** | 64 pemeriksaan, 0 gagal; `logs/stage06_tests.log`. |
+| Unit test Tahap 07 (M2) | **PASS** | 57 pemeriksaan, 0 gagal; `logs/stage07_tests.log`. |
+| Parity subset web vs C++17 | **PASS (parsial)** | 15 vektor subset PASS; skor M1/M2/S dan ranking final `NOT RUN`; `TEST_PARITY.md`, `logs/stage12_parity_cpp.log`, `logs/stage12_parity_js.log`. |
+| Audit secret final | **PASS** | Tidak ada pola token/API key/private key pada file teks proyek; `logs/stage12_secret_scan.log`. |
+| Audit dependency/free-tier | **PASS** | C++17 standard library + HTML/CSS/JS statis; tidak ada dependency/layanan berbayar. |
+| Publikasi repository/pages | **PUBLISH_BLOCKED** | Belum ada persetujuan eksplisit pengguna; tidak ada push/commit/aktivasi Pages; `WEB_DEMO_URL.txt` = `NOT VERIFIED`. |
 
 ## 2. Status 12 tahap
 
 | No | Tahap | Status | Deliverable/bukti |
 |---:|---|---|---|
 | 01 | Analisis kebutuhan dan spesifikasi | **Selesai** | `PROJECT_SPEC.md`, `AGENTS.md`, `PROGRESS.md`, log pemeriksaan dokumen. Tidak ada kode fitur. |
-| 02 | Desain IPO, pseudocode, flowchart, dan kompleksitas | **Selesai** | `docs/design.md`; 6 flowchart Mermaid; `logs/stage02_checks.log`. Renderer Mermaid `NOT RUN`; tidak ada kode aplikasi. |
+| 02 | Desain IPO, pseudocode, flowchart, dan kompleksitas | **Selesai** | `docs/design.md`; 6 flowchart Mermaid; `logs/stage02_checks.log`, `logs/stage02_recheck.log`. Renderer Mermaid `NOT RUN`; tidak ada kode aplikasi. |
 | 03 | Generator 30 data sintetis C++17 | **Selesai** | `tools/generate_data.cpp`, `data/dataset_synthetic.csv` (30 baris), `docs/data_dictionary.md`, log build/validasi/reproduksibilitas. |
 | 04 | Pointer, Linked List, dan CRUD | **Selesai** | `src/candidate_list.*`, `src/data_rules.h`, menu 10, `tests/stage04_tests.cpp`; 99 PASS; `docs/pointer_linked_list.md`. |
 | 05 | Sorting, Searching, dan Call Stack | **Selesai (modul mandiri)** | `src/`, `tests/stage05_tests.cpp`, `docs/algorithm_notes.md`; 39 PASS; ranking sementara; data aktif disinkronkan dari linked list. |
-| 06 | Implementasi formula M1 | Belum dimulai | Menunggu instruksi pengguna. |
-| 07 | Implementasi formula M2 | Belum dimulai | Menunggu instruksi pengguna. |
+| 06 | Implementasi formula M1 | **Selesai** | `src/m1.h`, `src/m1.cpp`, `tests/stage06_tests.cpp`, `docs/m1_method.md`, `logs/stage06_build.log`, `logs/stage06_tests.log`; 64 PASS, 0 FAIL. Belum integrasi menu (Tahap 08). |
+| 07 | Implementasi formula M2 | **Selesai** | `src/m2.h`, `src/m2.cpp`, `tests/stage07_tests.cpp`, `docs/m2_method.md`, `logs/stage07_build.log`, `logs/stage07_tests.log`; 57 PASS, 0 FAIL. Belum integrasi menu (Tahap 08). |
 | 08 | Integrasi M1/M2, skor akhir, dan menu | Belum dimulai | Menunggu instruksi pengguna. |
 | 09 | Stack, riwayat, dan file handling | **Selesai** | `src/history_stack.*`, `src/csv_utils.h`, `src/file_io.*`, menu 6–9, `tests/stage09_tests.cpp`, `docs/stack_file_handling.md`; 48 PASS. Catatan: file I/O memakai vector mirror yang disinkronkan dengan linked list; M1/M2 belum ada. |
 | 10 | Pengujian fungsional dan algoritma | **Selesai** | `docs/test_plan.md` (40 test case: 35 PASS, 5 NOT RUN, 0 FAIL), `tests/stage10_tests.cpp` (69 PASS), build/reproducibility/smoke/audit logs Tahap 10. `NOT RUN` menandai M1, M2, S, dan parity web yang modulnya belum ada. |
 | 11 | Validasi data, statistik, dan sensitivitas | **Selesai parsial** | `tools/validate_data.cpp`, `docs/validation_report.md`; 49 PASS, 0 FAIL, 5 `NOT RUN`; M1/M2/S dan WHAT-IF menunggu Tahap 06–08. |
-| 12 | Dokumentasi, demo, dan audit final | Belum dimulai | Menunggu instruksi pengguna. |
+| 12 | Dokumentasi, demo, dan audit final | **Selesai parsial** | `README.md` diperbarui; `docs/technical_report.md`, `docs/demo_guide.md`, `docs/rps_mapping.md`, `TEST_PARITY.md`, `docs/index.html`/`app.js`/`style.css`/`dataset_synthetic.csv`; audit secret/STL/free-tier; build+test+parity+HTTP statis dijalankan. `S`/ranking final/parity skor & Pages `NOT RUN`/`PUBLISH_BLOCKED`. |
 
 ## 3. Pekerjaan Tahap 01
 
@@ -441,18 +448,81 @@ ASAN_OPTIONS=detect_leaks=1 /tmp/opencode/validate_data_san
 | 3 | Cakupan min–maks saat ada record invalid (asumsi A-03). | Menunggu konfirmasi | Ditetapkan hanya record `VALID`; perlu persetujuan sebelum Tahap 06. |
 | 4 | Renderer Mermaid belum dijalankan. | `NOT RUN` | Flowchart diperiksa statis; render visual memerlukan alat tambahan atau pemeriksaan manual. |
 | 5 | Kebutuhan pointer, linked list, dan CRUD. | **Selesai** | Linked list/CRUD tersedia dan disinkronkan dengan data aktif; lihat `docs/pointer_linked_list.md`. |
-| 6 | Ranking Tahap 05 memakai prioritas sementara. | Terbuka | M1/M2/S final belum dihitung; Tahap 06–08 harus mengisi skor akhir; tie-break tetap skor → ID sesuai `PROJECT_SPEC.md`. |
+| 6 | Ranking Tahap 05 memakai prioritas sementara. | Terbuka | M1/M2 sudah lolos unit test, tetapi `S` belum terintegrasi; Tahap 08 harus mengisi skor akhir di app/menu; tie-break tetap skor → ID sesuai `PROJECT_SPEC.md`. |
 | 7 | Persetujuan publikasi repository/pages belum ada. | `PUBLISH_BLOCKED` | Tidak ada commit/push/publikasi. |
 | 8 | Tahap 09 belum terintegrasi dengan skor M1/M2/S. | Terbuka | File I/O memakai vector mirror yang disinkronkan dengan linked list; integrasi skor menunggu Tahap 06–08. |
 | 9 | Undo Tahap 09 baru bermakna untuk muat dan CRUD. | Diterima sementara | Undo kini mencakup tambah/ubah/hapus/kosongkan linked list dan muat CSV; perhitungan skor belum ada. |
-| 10 | 5 test case Tahap 10 berstatus `NOT RUN`. | Terbuka | M1/M2/S/parity belum dapat diuji sampai Tahap 06–08 dan 12 tersedia. |
-| 11 | `TEST_PARITY.md` belum dibuat. | `NOT RUN` | Folder `web/` belum ada; parity web vs C++17 belum diuji. |
-| 12 | Sensitivitas bobot dan konsistensi turunan M1/M2/S belum dijalankan. | `NOT RUN` | Validator dan statistik Tahap 11 PASS parsial; analisis WHAT-IF harus dijalankan setelah Tahap 06–08. |
+| 10 | 5 test case Tahap 10 berstatus `NOT RUN`. | Terbuka sebagian | M1/M2 sudah diuji terpisah; `S`, `max == min` pada produksi, ranking final, dan parity skor masih menunggu Tahap 08. |
+| 11 | `TEST_PARITY.md` belum dibuat. | **Selesai parsial** | `TEST_PARITY.md` tersedia; 15 vektor subset web-vs-C++ PASS; parity skor M1/M2/S `NOT RUN`. |
+| 12 | Sensitivitas bobot dan konsistensi turunan M1/M2/S belum dijalankan. | `NOT RUN` | Validator dan statistik Tahap 11 PASS parsial; analisis WHAT-IF harus dijalankan setelah Tahap 08. |
+| 13 | `S`/ranking final belum terintegrasi ke app/menu dan web. | Terbuka | Diperlukan Tahap 08 sebelum proyek dinyatakan final. |
+| 14 | GitHub Pages belum aktif/URL belum terverifikasi. | `PUBLISH_BLOCKED` | Perlu persetujuan eksplisit, audit secret ulang, commit/push, deploy, dan uji tanpa login. |
 
-## 12. Aturan kelanjutan
+## 12. Pekerjaan Tahap 12
+
+### 12.1 File yang dibuat/diubah
+
+| File | Isi |
+|---|---|
+| `README.md` | Status aktual, tujuan, fitur, kebutuhan C++17, build/run Codespaces, struktur folder, dataset, demo web, test, troubleshooting, publikasi. Status M1/M2 diperbaiki menjadi unit test PASS tetapi belum integrasi menu. |
+| `docs/technical_report.md` | Laporan teknis: masalah, kebutuhan, desain IPO/flowchart, struktur data, formula, generator, enam materi, implementasi, pengujian, validasi, keterbatasan. Status M1/M2/S disesuaikan dengan bukti. |
+| `docs/demo_guide.md` | Panduan demo 8–12 menit yang jujur: build, load 30 data, CRUD, searching, sorting prioritas, pointer/linked list, stack/call stack, save/load, demo web, batas `S`. |
+| `docs/rps_mapping.md` | Pemetaan enam materi RPS ke file/fungsi/bukti dan audit larangan STL. |
+| `TEST_PARITY.md` | 15 test vector subset C++17 vs web/JS (PASS) dan 5 item skor/ranking final `NOT RUN`. |
+| `docs/index.html`, `docs/style.css`, `docs/app.js`, `docs/dataset_synthetic.csv` | Salinan demo statis untuk skema GitHub Pages `/docs`. |
+| `logs/stage12_build_test.log` | Build app + test + validator aktual. |
+| `logs/stage12_parity_cpp.log`, `logs/stage12_parity_js.log`, `logs/stage12_parity_cpp_harness.log`, `logs/stage12_parity_js_harness.log` | Output parity subset C++17 dan JS. |
+| `logs/stage12_audit_stl.log` | Audit `std::sort`/`std::find`/`std::list`/`std::stack`: 0 temuan. |
+| `logs/stage12_secret_scan.log` | Audit secret: 0 temuan pola token/API key/private key. |
+| `logs/stage12_web_http.log` | Uji HTTP statis lokal: index/app/css/csv status 200. |
+
+### 12.2 Perintah dan hasil aktual
+
+```bash
+g++ -std=c++17 -Wall -Wextra -pedantic -Isrc \
+  src/call_trace.cpp src/candidate_list.cpp src/dataset_loader.cpp \
+  src/file_io.cpp src/history_stack.cpp src/ranking.cpp src/search.cpp \
+  src/stage05.cpp src/main.cpp -o app
+./stage04_tests && ./stage05_tests && ./stage09_tests && ./stage10_tests
+g++ -std=c++17 -Wall -Wextra -pedantic -Isrc src/dataset_loader.cpp tools/validate_data.cpp -o validate_data
+./validate_data
+node tests/stage12_parity.js (dijalankan sebagai harness inline Node terhadap `web/app.js`; output disimpan di `logs/stage12_parity_js.log`)
+python3 -m http.server 8013 --directory web
+curl http://127.0.0.1:8013/index.html ; curl .../app.js ; curl .../style.css ; curl .../dataset_synthetic.csv
+git remote -v
+gh auth status
+```
+
+Catatan: `node tests/stage12_parity.js`, `logs/stage12_sanitizer.log`, `logs/stage12_app_smoke.log`, dan `logs/stage12_parity.log` yang disebut di dokumen lama adalah rencana/nama lama; bukti aktual Tahap 12 adalah file log yang tercantum di 12.1. `gh auth status` hanya dicek untuk mengetahui akun; token tidak dicatat/ditampilkan.
+
+Hasil:
+
+- Build app C++17: **PASS**, exit 0, tanpa diagnostic.
+- Test Tahap 04/05/09/10: **PASS** — 99, 39, 48, dan 69 pemeriksaan, 0 gagal.
+- Unit test M1/M2 Tahap 06/07: **PASS** — 64 dan 57 pemeriksaan, 0 gagal (log tahap 06/07).
+- Validator: **PASS (partial)** — 49 PASS, 0 FAIL, 5 `NOT RUN`.
+- Parity subset: **PASS** — 15/15 vektor sama; C++ dan JS setuju untuk load 30/30 VALID, ID ditemukan 11 perbandingan, ID tidak ada 30, lokasi industri 8/30, rank1 `K14-011`, rank terakhir `K14-004`, tie `K14-001` posisi 14 sebelum `K14-005` posisi 17, dan status validasi negatif.
+- Parity skor M1/M2/S + ranking final: **NOT RUN** karena integrasi/menu Tahap 08 belum ada.
+- Audit STL: **PASS** — 0 pola `std::sort`, `std::find`, `std::list`, `std::stack` pada source.
+- Audit secret: **PASS** — 0 temuan pola kredensial.
+- Audit free-tier: **PASS** — standard library dan file statis; tidak ada dependency berbayar/layanan eksternal runtime.
+- HTTP statis lokal: **PASS** — index.html, app.js, style.css, dataset_synthetic.csv HTTP 200.
+- Rendering visual browser: **NOT RUN** (tidak ada uji browser otomatis).
+- GitHub Pages deploy/URL: **NOT RUN / NOT VERIFIED**; tidak ada persetujuan publikasi eksplisit, tidak ada commit/push, tidak ada URL dikarang.
+- Keseluruhan Tahap 12: **SELESAI PARSIAL** (dokumentasi/demo/audit selesai; publish dan parity skor menunggu Tahap 08/persetujuan).
+
+### 12.3 Status publikasi/autentikasi
+
+- Remote: repository kelompok `Rafael-Deviano-Alfanoa` (dicek dengan `git remote -v`).
+- `gh auth status`: akun GitHub terautentikasi; token tidak dicatat atau ditampilkan.
+- Persetujuan eksplisit publikasi: **belum ada**.
+- Commit/push/aktivasi Pages: **tidak dilakukan**.
+- Status: `PUBLISH_BLOCKED`; `WEB_DEMO_URL.txt` tetap `NOT VERIFIED`.
+
+## 13. Aturan kelanjutan
 
 - Jangan lanjut ke tahap berikutnya sebelum pengguna memeriksa laporan Tahap 11.
-- Tahap 06–08 masih terbuka; linked list/CRUD dan validator selesai, tetapi M1/M2/S dan sensitivitas belum.
+- Tahap 08 masih terbuka; M1/M2 sudah teruji terpisah, tetapi `S`, ranking final, integrasi menu, dan sensitivitas belum.
 - Test case `NOT RUN` harus dijalankan setelah dependensinya tersedia; jangan mengubahnya menjadi PASS tanpa bukti.
 - Setiap tahap berikutnya harus memperbarui file ini dengan status `PASS`/`FAIL`/`NOT RUN` dan log aktual.
 - Jika Big Pickle/kuota gratis bermasalah: FULL STOP, simpan progres, perbarui file ini dengan alasan berhenti, dan tunggu keputusan pengguna.

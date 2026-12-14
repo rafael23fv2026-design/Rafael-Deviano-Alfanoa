@@ -1,0 +1,29 @@
+=== STAGE 12 FINAL STATUS ===
+2026-12-14T13:31:06Z
+== Deliverables ==
+PASS README.md
+PASS docs/technical_report.md
+PASS docs/demo_guide.md
+PASS docs/rps_mapping.md
+PASS TEST_PARITY.md
+PASS web/index.html
+PASS web/style.css
+PASS web/app.js
+PASS docs/index.html
+PASS docs/style.css
+PASS docs/app.js
+PASS docs/dataset_synthetic.csv
+PASS WEB_DEMO_URL.txt
+PASS PROGRESS.md
+== Build/test recap ==
+app_build=PASS (logs/stage12_build_test.log)
+tests=99/39/48/69 PASS, M1=64 PASS, M2=57 PASS
+validator=49 PASS, 0 FAIL, 5 NOT RUN
+parity_subset=diff 0 (logs/stage12_parity*.log)
+stl_audit=0 hits (logs/stage12_audit_stl.log)
+secret_scan=0 hits (logs/stage12_secret_scan.log)
+static_http=PASS (logs/stage12_web_http.log)
+browser_visual=NOT RUN
+pages=NOT VERIFIED, PUBLISH_BLOCKED; no commit/push
+== S/ranking final ==
+INTEGRATION=NOT RUN (Tahap 08 belum); parity skor=NOT RUN

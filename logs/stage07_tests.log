@@ -1,0 +1,59 @@
+=== Stage 07 M2 Tests ===
+[PASS] Risiko Sangat Rendah -> 0
+[PASS] Risiko Rendah -> 25
+[PASS] Risiko Sedang -> 50
+[PASS] Risiko Tinggi -> 75
+[PASS] Risiko Sangat Tinggi -> 100
+[PASS] Kategori risiko tak dikenal ditolak
+[PASS] Indeks paparan = 0.5*((80+60)/2) + 0.5*40 = 55
+[PASS] M2 normal: skor indikator numerik benar
+[PASS] M2 normal: indeks paparan benar
+[PASS] M2 normal: agregasi manual 0.4*34.166.. + 0.35*50 + 0.25*10
+[PASS] M2 normal: maksimum -> 100
+[PASS] M2 normal: minimum -> 0
+[PASS] max==min pada semua numerik M2 -> 50
+[PASS] max==min M2: indeks paparan 50, M2 = 0.4*50 + 0.35*50 + 0.25*50
+[PASS] Bounds M2 hanya dari VALID
+[PASS] INVALID/DATA_INCOMPLETE tidak memengaruhi min/max M2
+[PASS] Record INVALID tidak dihitung M2
+[PASS] Record DATA_INCOMPLETE tidak dihitung M2
+[PASS] Kategori risiko tidak dikenal tidak diberi skor default
+[PASS] Tanpa VALID, bounds M2 tidak aktif
+[PASS] Tanpa bounds VALID, M2 ditolak
+[PASS] Dataset dimuat untuk uji M2
+[PASS] Record K14-004 dan K14-011 ada
+[PASS] K14-004 risiko Sangat Rendah -> 0
+[PASS] K14-004 menghasilkan M2 rendah
+[PASS] K14-011 menghasilkan M2 maksimum dataset
+[PASS] M2 dataset dalam rentang 0-100: K14-001
+[PASS] M2 dataset dalam rentang 0-100: K14-002
+[PASS] M2 dataset dalam rentang 0-100: K14-003
+[PASS] M2 dataset dalam rentang 0-100: K14-004
+[PASS] M2 dataset dalam rentang 0-100: K14-005
+[PASS] M2 dataset dalam rentang 0-100: K14-006
+[PASS] M2 dataset dalam rentang 0-100: K14-007
+[PASS] M2 dataset dalam rentang 0-100: K14-008
+[PASS] M2 dataset dalam rentang 0-100: K14-009
+[PASS] M2 dataset dalam rentang 0-100: K14-010
+[PASS] M2 dataset dalam rentang 0-100: K14-011
+[PASS] M2 dataset dalam rentang 0-100: K14-012
+[PASS] M2 dataset dalam rentang 0-100: K14-013
+[PASS] M2 dataset dalam rentang 0-100: K14-014
+[PASS] M2 dataset dalam rentang 0-100: K14-015
+[PASS] M2 dataset dalam rentang 0-100: K14-016
+[PASS] M2 dataset dalam rentang 0-100: K14-017
+[PASS] M2 dataset dalam rentang 0-100: K14-018
+[PASS] M2 dataset dalam rentang 0-100: K14-019
+[PASS] M2 dataset dalam rentang 0-100: K14-020
+[PASS] M2 dataset dalam rentang 0-100: K14-021
+[PASS] M2 dataset dalam rentang 0-100: K14-022
+[PASS] M2 dataset dalam rentang 0-100: K14-023
+[PASS] M2 dataset dalam rentang 0-100: K14-024
+[PASS] M2 dataset dalam rentang 0-100: K14-025
+[PASS] M2 dataset dalam rentang 0-100: K14-026
+[PASS] M2 dataset dalam rentang 0-100: K14-027
+[PASS] M2 dataset dalam rentang 0-100: K14-028
+[PASS] M2 dataset dalam rentang 0-100: K14-029
+[PASS] M2 dataset dalam rentang 0-100: K14-030
+[PASS] Semua 30 record VALID menghasilkan M2
+Total: 57, Gagal: 0

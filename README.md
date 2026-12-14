@@ -11,9 +11,10 @@ Program UAS simulasi kelompok K14. Implementasi utama adalah aplikasi console **
 | Sorting, searching, pointer, linked list, stack, Call Stack | **PASS** — diuji dan diaudit |
 | CRUD linked list, riwayat/undo, simpan/muat CSV | **PASS** — diuji dan di-smoke |
 | Validasi data dan statistik | **PASS parsial** — 49 pemeriksaan PASS, 0 FAIL, 5 `NOT RUN` |
-| M1, M2, skor akhir `S` | **NOT RUN** — Tahap 06–08 belum diimplementasikan |
-| Ranking final berbasis `S` | **NOT RUN** — menu ranking saat ini memakai prioritas sementara Tahap 05 |
-| Demo web statis | **SEBAGIAN** — dataset, validasi, pencarian, dan sorting prioritas; skor M1/M2/S belum ada |
+| Modul M1 dan M2 (unit test terpisah) | **PASS** — 64 dan 57 pemeriksaan; belum terintegrasi ke menu/app utama |
+| Skor akhir `S` dan ranking final (app/menu) | **NOT RUN** — integrasi Tahap 08 belum ada |
+| Ranking app saat ini | **PASS sebagai prioritas sementara** — rubrik kategori risiko, bukan `S` |
+| Demo web statis | **SEBAGIAN** — dataset, validasi, pencarian, sorting prioritas; skor M1/M2/S belum ada |
 | Parity web vs C++17 | **PARSIAL** — 15 vector subset PASS; parity skor `NOT RUN` |
 | Publikasi GitHub Pages | **PUBLISH_BLOCKED** — belum ada persetujuan eksplisit; tidak ada URL yang dikarang |
 
@@ -21,7 +22,7 @@ Baca `PROGRESS.md` untuk status per tahap dan `TEST_PARITY.md` untuk batas parit
 
 ## Tujuan
 
-Memvalidasi dataset sintetis, menampilkan status data, menyusun prioritas sementara, mencari record, mengelola data dengan linked list manual, serta menyimpan/memuat CSV. Perhitungan M1, M2, dan `S = 0.50M1 + 0.50M2` dirancang di `PROJECT_SPEC.md` dan `docs/design.md`, tetapi **belum diimplementasikan** pada aplikasi.
+Memvalidasi dataset sintetis, menampilkan status data, menyusun prioritas sementara, mencari record, mengelola data dengan linked list manual, serta menyimpan/memuat CSV. Modul M1/M2 sudah diuji terpisah, tetapi integrasi `S = 0.50M1 + 0.50M2` dan ranking final di aplikasi/menu masih **belum tersedia**.
 
 ## Fitur yang dapat dicoba
 
@@ -37,10 +38,9 @@ Memvalidasi dataset sintetis, menampilkan status data, menyusun prioritas sement
 
 ## Belum tersedia
 
-- Perhitungan skor indikator M1 dan M2.
-- Indeks paparan gabungan dan skor akhir `S`.
-- Ranking final berdasarkan `S`.
-- Perhitungan `max == min` pada jalur produksi skor (utility validasi sudah diuji).
+- Integrasi modul M1/M2 dan skor akhir `S` ke menu/aplikasi utama (modul unit test sudah ada).
+- Ranking final berdasarkan `S` di aplikasi/menu.
+- Perhitungan `max == min` pada jalur produksi terintegrasi (utility validasi sudah diuji).
 - Skor M1/M2/S pada demo web dan parity skor web-vs-C++.
 - Deploy GitHub Pages dan URL demo yang terverifikasi.
 
@@ -63,6 +63,8 @@ g++ -std=c++17 -Wall -Wextra -pedantic -Isrc \
   src/stage05.cpp src/main.cpp -o app
 ./app
 ```
+
+Modul M1/M2 tersedia sebagai unit test terpisah (`tests/stage06_tests.cpp`, `tests/stage07_tests.cpp`) tetapi belum terhubung ke menu `app`.
 
 Dataset default: `data/dataset_synthetic.csv`. Jalankan dengan path lain bila diperlukan:
 
@@ -120,14 +122,18 @@ g++ -std=c++17 -Wall -Wextra -pedantic -Isrc src/call_trace.cpp \
   src/dataset_loader.cpp src/file_io.cpp src/history_stack.cpp \
   src/ranking.cpp src/search.cpp src/stage05.cpp \
   tests/stage10_tests.cpp -o stage10_tests
+g++ -std=c++17 -Wall -Wextra -pedantic -Isrc src/dataset_loader.cpp src/m1.cpp tests/stage06_tests.cpp -o stage06_tests
+g++ -std=c++17 -Wall -Wextra -pedantic -Isrc src/dataset_loader.cpp src/m1.cpp src/m2.cpp tests/stage07_tests.cpp -o stage07_tests
 
 ./stage04_tests
 ./stage05_tests
 ./stage09_tests
 ./stage10_tests
+./stage06_tests
+./stage07_tests
 ```
 
-Hasil terakhir: 99, 39, 48, dan 69 pemeriksaan PASS. Test plan Tahap 10 mencatat 35 PASS, 5 `NOT RUN`, 0 FAIL. Validator Tahap 11 mencatat 49 PASS, 0 FAIL, 5 `NOT RUN`. Lihat `logs/stage12_build_test.log`, `logs/stage12_parity.log`, dan log tahap sebelumnya.
+Hasil terakhir: 99, 39, 48, 69, 64, dan 57 pemeriksaan PASS pada harness terpisah. Test plan Tahap 10 mencatat 35 PASS, 5 `NOT RUN`, 0 FAIL. Validator Tahap 11 mencatat 49 PASS, 0 FAIL, 5 `NOT RUN`. Lihat `logs/stage12_build_test.log`, `logs/stage06_tests.log`, `logs/stage07_tests.log`, `TEST_PARITY.md`, dan log tahap sebelumnya.
 
 ## Dataset
 
@@ -146,7 +152,7 @@ src/                 source C++17 aplikasi
 tests/               harness C++17 dan harness parity JavaScript
 tools/               generator dataset dan validator
 data/                dataset sintetis 30 record
-docs/                desain, data dictionary, laporan, panduan, mapping RPS
+docs/                desain, data dictionary, laporan, panduan, mapping RPS, salinan Pages
 web/                 demo statis index.html, style.css, app.js, dataset
 logs/                bukti build/test/audit
 app                  binary hasil build
@@ -158,7 +164,7 @@ WEB_DEMO_URL.txt     status URL demo (belum diverifikasi)
 
 ## Demo web
 
-File: `web/index.html`, `web/style.css`, `web/app.js`, `web/dataset_synthetic.csv`.
+File: `web/index.html`, `web/style.css`, `web/app.js`, `web/dataset_synthetic.csv`. Salinan untuk skema GitHub Pages `/docs`: `docs/index.html`, `docs/style.css`, `docs/app.js`, `docs/dataset_synthetic.csv`.
 
 Jalankan server HTTP lokal dari root:
 
@@ -192,7 +198,7 @@ Pemetaan lengkap: `docs/rps_mapping.md`.
 | Dataset tidak 30/ada nilai invalid | Jalankan `./validate_data`; jangan mengedit CSV secara manual tanpa validasi. |
 | Muat CSV ditolak | Loader transaksional menolak file rusak/duplikat; data lama dipertahankan. Lihat pesan error. |
 | Web kosong | Jalankan server HTTP lokal; jangan buka via `file://`. |
-| Web tidak menghitung skor | Memang belum tersedia; M1/M2/S adalah `NOT RUN`. |
+| Web tidak menghitung skor | `S` belum terintegrasi di menu/demo; modul M1/M2 hanya unit test dan parity skor `NOT RUN`. |
 | URL demo belum ada | Lihat `WEB_DEMO_URL.txt`; tidak ada deployment yang diklaim. |
 
 ## Publikasi

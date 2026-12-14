@@ -1,0 +1,27 @@
+=== STAGE 12 FINAL RECHECK ===
+2026-12-14T13:29:48Z
+== required deliverables ==
+PASS README.md
+PASS docs/technical_report.md
+PASS docs/demo_guide.md
+PASS docs/rps_mapping.md
+PASS TEST_PARITY.md
+PASS web/index.html
+PASS web/style.css
+PASS web/app.js
+PASS docs/index.html
+PASS docs/style.css
+PASS docs/app.js
+PASS WEB_DEMO_URL.txt
+PASS PROGRESS.md
+== docs/web sync ==
+PASS same:index.html
+PASS same:style.css
+PASS same:app.js
+PASS same:dataset_synthetic.csv
+== parity harness ==
+PASS parity_diff=0
+== secret scan ==
+secret_hits=0
+== git diff check ==
+PASS diff_check

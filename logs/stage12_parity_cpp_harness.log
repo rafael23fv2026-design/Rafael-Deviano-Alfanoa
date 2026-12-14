@@ -1,0 +1,15 @@
+dataset_records=30
+dataset_valid=30
+search_K14-011_found=1 comparisons=11
+search_K14-999_found=0 comparisons=30
+location_industri=8 comparisons=30
+location_TAMAN=4 comparisons=30
+priority_K14-004=0.00
+priority_K14-011=100.00
+ranking_count=30
+ranking_first=K14-011
+ranking_last=K14-004
+tie_K14-001_before_K14-005=1
+status_missing_duration=DATA_INCOMPLETE
+status_out_of_range=INVALID
+duplicate_invalid_count=2

@@ -1,0 +1,74 @@
+=== STAGE 02 RECHECK ===
+timestamp=2026-12-14T13:09:32Z
+branch=main
+
+== Deliverable ==
+EXISTS docs/design.md bytes=35440
+EXISTS 02_desain_ipo_flowchart.md bytes=7356
+EXISTS PROJECT_SPEC.md bytes=25693
+EXISTS PROGRESS.md bytes=34235
+
+== Required content checks ==
+PASS IPO keseluruhan
+PASS IPO M1
+PASS IPO M2
+PASS Pseudocode
+PASS Struktur Candidate
+PASS Struktur Node
+PASS Menu aplikasi
+PASS Validasi data
+PASS Error handling
+PASS Aturan ranking
+PASS Selection Sort O(n^2)
+PASS Linear Search O(n)
+PASS Traversal linked list O(n)
+PASS Stack O(1)
+PASS Formula S
+PASS No std::sort replacement claim
+PASS No std::find replacement claim
+PASS No std::list replacement claim
+PASS No std::stack replacement claim
+PASS Mermaid blocks=6 (expected 6)
+  block1: flowchart TD
+  block2: flowchart TD
+  block3: flowchart TD
+  block4: flowchart TD
+  block5: flowchart TD
+  block6: flowchart TD
+PASS Flow present: Alur utama
+PASS Flow present: Input dan validasi
+PASS Flow present: Perhitungan skor
+PASS Flow present: Sorting dan ranking
+PASS Flow present: Searching
+PASS Flow present: Penyimpanan dan pemuatan
+
+== Source code status (no new app code by stage 02) ==
+Note: repo already contains src/ from later stages; stage 02 did not create/modify them.
+EXISTING src/call_trace.cpp
+EXISTING src/call_trace.h
+EXISTING src/candidate_list.cpp
+EXISTING src/candidate_list.h
+EXISTING src/csv_utils.h
+EXISTING src/data_rules.h
+EXISTING src/dataset_loader.cpp
+EXISTING src/dataset_loader.h
+EXISTING src/file_io.cpp
+EXISTING src/file_io.h
+EXISTING src/history_stack.cpp
+EXISTING src/history_stack.h
+EXISTING src/m1.cpp
+EXISTING src/m1.h
+EXISTING src/m2.cpp
+EXISTING src/m2.h
+EXISTING src/main.cpp
+EXISTING src/ranking.cpp
+EXISTING src/ranking.h
+EXISTING src/record.h
+
+== Mermaid renderer ==
+mmdc=NOT_FOUND (render NOT RUN)
+
+== OVERALL ==
+STAGE_02_DELIVERABLE=PASS (docs/design.md present, required sections/6 flowcharts present)
+MERMAID_RENDER=NOT RUN
+APP_BUILD_TEST=NOT RUN (stage 02 is design-only)

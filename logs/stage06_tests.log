@@ -1,0 +1,66 @@
+=== Stage 06 M1 Tests ===
+[PASS] BENEFIT minimum -> 0
+[PASS] BENEFIT maksimum -> 100
+[PASS] BENEFIT tengah -> 50
+[PASS] COST minimum -> 100
+[PASS] COST maksimum -> 0
+[PASS] COST tengah -> 50
+[PASS] URGENCY mengikuti BENEFIT (maksimum)
+[PASS] URGENCY mengikuti BENEFIT (minimum)
+[PASS] URGENCY max==min -> 50
+[PASS] Lokasi Jalan -> 75
+[PASS] Lokasi Industri -> 100
+[PASS] Lokasi Permukiman -> 60
+[PASS] Lokasi Taman -> 25
+[PASS] Lokasi tidak dikenal ditolak
+[PASS] M1 normal: skor indikator tengah benar
+[PASS] M1 normal: agregasi manual 0.5*20 + 0.3*16.666.. + 0.2*75 = 30
+[PASS] M1 normal: nilai maksimum -> 100
+[PASS] M1 normal: nilai minimum/lokasi taman -> 5
+[PASS] max==min A -> skor A 50
+[PASS] max==min bukan untuk B pada kasus ini (nilai tengah normal)
+[PASS] M1 zero-range A: 0.5*50 + 0.3*50 + 0.2*75 = 55
+[PASS] Bounds hanya memakai record VALID
+[PASS] INVALID/DATA_INCOMPLETE tidak memengaruhi min/max
+[PASS] Record INVALID tidak dihitung M1
+[PASS] Record DATA_INCOMPLETE tidak dihitung M1
+[PASS] Tanpa VALID, bounds tidak aktif
+[PASS] Tanpa bounds VALID, M1 ditolak
+[PASS] Kategori lokasi tidak dikenal tidak diberi skor default
+[PASS] Dataset dimuat untuk uji M1
+[PASS] Record K14-004 dan K14-011 ada
+[PASS] K14-004 lokasi Taman -> 25
+[PASS] K14-004 menghasilkan M1 rendah (batas bawah dataset)
+[PASS] K14-011 menghasilkan M1 maksimum dataset
+[PASS] M1 dataset dalam rentang 0-100: K14-001
+[PASS] M1 dataset dalam rentang 0-100: K14-002
+[PASS] M1 dataset dalam rentang 0-100: K14-003
+[PASS] M1 dataset dalam rentang 0-100: K14-004
+[PASS] M1 dataset dalam rentang 0-100: K14-005
+[PASS] M1 dataset dalam rentang 0-100: K14-006
+[PASS] M1 dataset dalam rentang 0-100: K14-007
+[PASS] M1 dataset dalam rentang 0-100: K14-008
+[PASS] M1 dataset dalam rentang 0-100: K14-009
+[PASS] M1 dataset dalam rentang 0-100: K14-010
+[PASS] M1 dataset dalam rentang 0-100: K14-011
+[PASS] M1 dataset dalam rentang 0-100: K14-012
+[PASS] M1 dataset dalam rentang 0-100: K14-013
+[PASS] M1 dataset dalam rentang 0-100: K14-014
+[PASS] M1 dataset dalam rentang 0-100: K14-015
+[PASS] M1 dataset dalam rentang 0-100: K14-016
+[PASS] M1 dataset dalam rentang 0-100: K14-017
+[PASS] M1 dataset dalam rentang 0-100: K14-018
+[PASS] M1 dataset dalam rentang 0-100: K14-019
+[PASS] M1 dataset dalam rentang 0-100: K14-020
+[PASS] M1 dataset dalam rentang 0-100: K14-021
+[PASS] M1 dataset dalam rentang 0-100: K14-022
+[PASS] M1 dataset dalam rentang 0-100: K14-023
+[PASS] M1 dataset dalam rentang 0-100: K14-024
+[PASS] M1 dataset dalam rentang 0-100: K14-025
+[PASS] M1 dataset dalam rentang 0-100: K14-026
+[PASS] M1 dataset dalam rentang 0-100: K14-027
+[PASS] M1 dataset dalam rentang 0-100: K14-028
+[PASS] M1 dataset dalam rentang 0-100: K14-029
+[PASS] M1 dataset dalam rentang 0-100: K14-030
+[PASS] Semua 30 record VALID menghasilkan M1
+Total: 64, Gagal: 0

@@ -1,6 +1,6 @@
 # Panduan Demo 8–12 Menit — K14
 
-> Demo memperlihatkan fitur yang benar-benar ada. M1/M2/S dan ranking final **belum tersedia**; jangan menampilkan angka skor yang tidak dihitung.
+> Demo memperlihatkan fitur yang benar-benar ada. `S` dan ranking final belum terintegrasi di menu; modul M1/M2 hanya tersedia sebagai unit test terpisah. Jangan menampilkan angka skor yang tidak dihitung di app/menu/demo web.
 > Semua data sintetis. Tidak ada identitas nyata, token, atau kredensial dalam demo.
 
 ## Persiapan (sebelum waktu demo)
@@ -41,7 +41,7 @@ Ucapkan:
 
 - Proyek K14 memakai dataset sintetis 30 record, seed 42.
 - Implementasi utama C++17; demo web statis bukan pengganti C++.
-- Saat ini skor M1/M2/S belum diimplementasikan, sehingga ranking yang ditampilkan adalah prioritas sementara.
+- Modul M1/M2 lolos unit test terpisah, tetapi `S` belum terintegrasi ke menu; ranking yang ditampilkan adalah prioritas sementara.
 
 Jangan mengklaim skor akhir atau validitas empiris.
 
@@ -78,7 +78,7 @@ Tunjukkan ringkasan:
 - Edge `K14-004`, `K14-011`, tie `K14-001`/`K14-005`.
 - Outlier IQR dijelaskan sebagai edge yang disengaja.
 
-Sebutkan bahwa 5 `NOT RUN` adalah ringkasan M1/M2/S dan sensitivitas, bukan kegagalan tersembunyi.
+Sebutkan bahwa 5 `NOT RUN` adalah ringkasan `S`/sensitivitas dan integrasi M1/M2 pada validator lama, bukan kegagalan tersembunyi. Modul M1/M2 sudah punya unit test terpisah (64 dan 57 PASS).
 
 ## 4. CRUD linked list (2:30–4:00)
 
@@ -185,7 +185,8 @@ Jangan mengklaim demo web menghitung M1/M2/S. Panel skor menampilkan `NOT RUN`.
 
 Sampaikan jujur:
 
-- M1/M2/S, ranking final, dan parity skor **belum ada** (Tahap 06–08).
+- `S`, ranking final, dan parity skor pada web **belum ada** (integrasi Tahap 08 belum).
+- Modul M1/M2 lolos unit test terpisah (64 dan 57 PASS), tetapi belum di menu.
 - Parity subset yang sudah ada: 15 vector, diff 0; skor `NOT RUN`.
 - Demo web belum dideploy; `WEB_DEMO_URL.txt` berstatus `NOT VERIFIED`.
 - Publikasi `PUBLISH_BLOCKED` karena belum ada persetujuan eksplisit.
@@ -211,5 +212,5 @@ node tests/stage12_parity.js
 | Mengapa ranking bukan skor akhir? | Karena M1/M2/S belum diimplementasikan. |
 | Apakah data nyata? | Tidak; 30 record sintetis seed 42. |
 | Apakah web menjalankan C++? | Tidak; web statis, C++ tetap implementasi utama. |
-| Apakah M1/M2 diuji? | Belum; `NOT RUN`, bukan PASS. |
+| Apakah M1/M2 diuji? | Ya, unit test terpisah 64 dan 57 PASS; belum terintegrasi menu/`S`. |
 | Apakah sudah online? | Belum; publikasi belum disetujui dan URL belum diverifikasi. |

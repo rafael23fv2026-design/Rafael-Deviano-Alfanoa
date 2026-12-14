@@ -1,0 +1,24 @@
+=== STAGE 12 EXTRA VERIFICATION ===
+2026-12-14T13:28:21Z
+== build/run M1/M2 tests from source ==
+[PASS] M1 dataset dalam rentang 0-100: K14-028
+[PASS] M1 dataset dalam rentang 0-100: K14-029
+[PASS] M1 dataset dalam rentang 0-100: K14-030
+[PASS] Semua 30 record VALID menghasilkan M1
+Total: 64, Gagal: 0
+stage06_exit=0
+[PASS] M2 dataset dalam rentang 0-100: K14-028
+[PASS] M2 dataset dalam rentang 0-100: K14-029
+[PASS] M2 dataset dalam rentang 0-100: K14-030
+[PASS] Semua 30 record VALID menghasilkan M2
+Total: 57, Gagal: 0
+stage07_exit=0
+== official parity harness ==
+parity_diff_exit=0
+== docs/web sync ==
+index.html=same
+style.css=same
+app.js=same
+dataset_synthetic.csv=same
+== secret scan ==
+0
