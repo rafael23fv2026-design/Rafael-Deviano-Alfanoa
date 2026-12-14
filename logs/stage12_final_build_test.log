@@ -1,0 +1,74 @@
+Stage 12 final build/test log
+Waktu UTC: 2026-12-14T09:03:41Z
+Lingkup: build dan uji yang benar-benar dijalankan pada Tahap 12.
+M1/M2/S: NOT RUN karena Tahap 06-08 belum diimplementasikan.
+
+=== BUILD ===
+g++ -std=c++17 -Wall -Wextra -pedantic -Isrc src/call_trace.cpp src/candidate_list.cpp src/dataset_loader.cpp src/file_io.cpp src/history_stack.cpp src/ranking.cpp src/search.cpp src/stage05.cpp src/main.cpp -o /tmp/opencode/app_s12
+app_build_exit=0; app_build_stderr_bytes=0
+
+g++ -std=c++17 -Wall -Wextra -pedantic -Isrc src/candidate_list.cpp src/dataset_loader.cpp tests/stage04_tests.cpp -o /tmp/opencode/stage04_tests_s12
+g++ -std=c++17 -Wall -Wextra -pedantic -Isrc src/call_trace.cpp src/dataset_loader.cpp src/file_io.cpp src/history_stack.cpp src/ranking.cpp src/search.cpp src/stage05.cpp tests/stage10_tests.cpp -o /tmp/opencode/stage10_tests_s12
+tests_build_exit=0; stage04_stderr_bytes=0; stage10_stderr_bytes=0
+
+g++ -std=c++17 -Wall -Wextra -pedantic -Isrc src/call_trace.cpp src/dataset_loader.cpp src/ranking.cpp src/search.cpp src/stage05.cpp tests/stage12_parity_tests.cpp -o /tmp/opencode/stage12_parity_s12
+parity_build_exit=0; parity_stderr_bytes=0
+
+g++ -std=c++17 -Wall -Wextra -pedantic -Isrc src/call_trace.cpp src/dataset_loader.cpp src/ranking.cpp src/search.cpp src/stage05.cpp tests/stage05_tests.cpp -o /tmp/opencode/stage05_tests_s12
+g++ -std=c++17 -Wall -Wextra -pedantic -Isrc src/dataset_loader.cpp src/file_io.cpp src/history_stack.cpp tests/stage09_tests.cpp -o /tmp/opencode/stage09_tests_s12
+g++ -std=c++17 -Wall -Wextra -pedantic tools/generate_data.cpp -o /tmp/opencode/generate_data_s12
+g++ -std=c++17 -Wall -Wextra -pedantic -Isrc src/dataset_loader.cpp tools/validate_data.cpp -o /tmp/opencode/validate_data_s12
+semua_exit=0; semua_stderr=0
+
+=== UNIT TEST ===
+stage04: Total checks: 99, failures: 0; OVERALL: PASS; exit 0
+stage05: Total checks: 39, failures: 0; OVERALL: PASS; exit 0
+stage09: Total checks: 48, failures: 0; OVERALL: PASS; exit 0
+stage10: Total checks: 69, failures: 0; OVERALL: PASS; exit 0
+
+=== VALIDATOR TAHAP 11 ===
+Total checks: 49, failures: 0, not_run: 5
+OVERALL: PASS (PARTIAL; 5 item NOT RUN)
+exit 0
+
+NOT RUN:
+- konsistensi turunan M1/M2/S belum dapat diperiksa (Tahap 06-08 belum ada)
+- ringkasan skor M1 belum dapat dihitung (Tahap 06 belum ada)
+- ringkasan skor M2 belum dapat dihitung (Tahap 07 belum ada)
+- ringkasan skor akhir S belum dapat dihitung (Tahap 08 belum ada)
+- analisis sensitivitas bobot WHAT-IF belum dapat dijalankan tanpa M1/M2
+
+=== PARITY SUBSET ===
+/tmp/opencode/stage12_parity_s12 > /tmp/opencode/s12_parity_cpp.out
+node tests/stage12_parity.js > /tmp/opencode/s12_parity_js.out
+diff /tmp/opencode/s12_parity_cpp.out /tmp/opencode/s12_parity_js.out
+parity_cpp_exit=0; parity_js_exit=0; diff_exit=0
+Isi: 15 baris vektor subset, identik. Parity skor M1/M2/S: NOT RUN.
+
+=== WEB ===
+node --check web/app.js -> exit 0
+node --check tests/stage12_parity.js -> exit 0
+sha256sum data/dataset_synthetic.csv web/dataset_synthetic.csv:
+3c6d0d6ad473d5439a6fd866034565007dfbbf358ba80bef6beebbdc1aa17e28  data/dataset_synthetic.csv
+3c6d0d6ad473d5439a6fd866034565007dfbbf358ba80bef6beebbdc1aa17e28  web/dataset_synthetic.csv
+
+Server HTTP lokal:
+index.html=200
+style.css=200
+app.js=200
+dataset_synthetic.csv=200
+
+=== APP SMOKE ===
+printf '1\n2\n3\nK14-011\n3\nK14-999\n4\nindustri\n5\n6\n/tmp/opencode/k14_stage12_final_saved.csv\n7\n/tmp/opencode/k14_stage12_final_saved.csv\n8\n9\n0\n' | /tmp/opencode/app_s12
+app_smoke_exit=0
+saved_rows=30
+Bukti: ranking tampil; cari K14-011 11 perbandingan; K14-999 30 perbandingan; lokasi industri 8 record; jejak Call Stack depth 0-3; simpan/muat 30 record; riwayat dan undo berjalan.
+
+=== STATUS ===
+Build: PASS
+Unit test: PASS (99/39/48/69, 0 FAIL)
+Validator: PASS (PARTIAL; 5 NOT RUN)
+Parity subset: PASS (15/15, diff 0)
+Parity skor M1/M2/S: NOT RUN
+Web static HTTP: PASS
+Rendering browser visual: NOT RUN

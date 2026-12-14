@@ -1,0 +1,43 @@
+# Tahap 06 — Build dan Test M1
+
+Status: **PASS**
+Tanggal: 2026-12-14 UTC
+Dataset: `data/dataset_synthetic.csv` (30 record, seed 42)
+
+## Build aplikasi
+
+```bash
+g++ -std=c++17 -Wall -Wextra -pedantic -Isrc \
+  src/call_trace.cpp src/candidate_list.cpp src/dataset_loader.cpp \
+  src/file_io.cpp src/history_stack.cpp src/m1.cpp src/ranking.cpp \
+  src/search.cpp src/stage05.cpp src/main.cpp \
+  -o /tmp/opencode/app_s06
+```
+
+Hasil: exit 0, stderr 0 byte.
+
+## Build dan jalankan harness Tahap 06
+
+```bash
+g++ -std=c++17 -Wall -Wextra -pedantic -Isrc \
+  src/dataset_loader.cpp src/m1.cpp tests/stage06_tests.cpp \
+  -o /tmp/opencode/stage06_tests
+/tmp/opencode/stage06_tests
+```
+
+Hasil: exit 0; `Total checks: 71, failures: 0`; `OVERALL: PASS`.
+
+## Regresi
+
+| Harness | Hasil |
+|---|---|
+| Tahap 04 | 99 PASS, 0 FAIL, exit 0 |
+| Tahap 05 | 39 PASS, 0 FAIL, exit 0 |
+| Tahap 09 | 48 PASS, 0 FAIL, exit 0 |
+| Tahap 10 | 69 PASS, 0 FAIL, exit 0 |
+| Parity subset Tahap 12 | 15 baris identik, `diff` exit 0 |
+
+## Catatan M1
+
+- Hasil acuan: `K14-011` M1=100.00; `K14-004` M1=5.00; `K14-001` dan `K14-005` M1=58.66.
+- M1 bukan skor akhir; M2 dan `S` belum dihitung.

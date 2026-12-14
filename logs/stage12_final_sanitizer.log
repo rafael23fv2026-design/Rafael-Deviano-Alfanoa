@@ -1,0 +1,27 @@
+Stage 12 final sanitizer log
+Waktu UTC: 2026-12-14T09:03:41Z
+
+=== APP ASan+UBSan ===
+g++ -std=c++17 -Wall -Wextra -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer -g -Isrc src/call_trace.cpp src/candidate_list.cpp src/dataset_loader.cpp src/file_io.cpp src/history_stack.cpp src/ranking.cpp src/search.cpp src/stage05.cpp src/main.cpp -o /tmp/opencode/app_san_s12
+app_san_build_exit=0
+printf '1\n5\n0\n' | ASAN_OPTIONS=detect_leaks=1 /tmp/opencode/app_san_s12
+app_san_smoke_exit=0
+app_sanitizer_findings=NONE
+
+=== PARITY ASan+UBSan ===
+g++ -std=c++17 -Wall -Wextra -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer -g -Isrc src/call_trace.cpp src/dataset_loader.cpp src/ranking.cpp src/search.cpp src/stage05.cpp tests/stage12_parity_tests.cpp -o /tmp/opencode/parity_san_s12
+parity_san_build_exit=0
+ASAN_OPTIONS=detect_leaks=1 /tmp/opencode/parity_san_s12
+parity_san_run_exit=0
+parity_sanitizer_findings=NONE
+
+=== STAGE 10 HARNESS ASan+UBSan ===
+g++ -std=c++17 -Wall -Wextra -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer -g -Isrc src/call_trace.cpp src/candidate_list.cpp src/dataset_loader.cpp src/file_io.cpp src/history_stack.cpp src/ranking.cpp src/search.cpp src/stage05.cpp tests/stage10_tests.cpp -o /tmp/opencode/stage10_san_s12
+san_build_exit=0
+ASAN_OPTIONS=detect_leaks=1 /tmp/opencode/stage10_san_s12
+Total checks: 69, failures: 0
+OVERALL: PASS
+stage10_san_exit=0; findings=NONE
+
+=== KESIMPULAN ===
+ASan+UBSan: PASS, tanpa temuan runtime/leak pada jalur yang diuji.

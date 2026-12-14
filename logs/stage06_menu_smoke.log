@@ -1,0 +1,26 @@
+# Tahap 06 — Smoke Menu 11 M1
+
+Status: **PASS**
+Tanggal: 2026-12-14 UTC
+
+Perintah:
+
+```bash
+printf '11\n0\n' | /tmp/opencode/app_s06
+```
+
+Hasil: exit 0.
+
+Cuplikan:
+
+```text
+Record VALID: 30
+Rentang A: min 8.40, max 496.80
+Rentang B: min 4.75, max 298.20
+K14-001  Jalan          272.91  166.95    54.16    55.27       75.00    58.66
+K14-004  Taman            8.40    4.75     0.00     0.00       25.00     5.00
+K14-011  Industri       496.80  298.20   100.00   100.00      100.00   100.00
+Skor M1 bukan skor akhir. M2 dan S belum dihitung pada tahap ini.
+```
+
+Catatan: seluruh 30 record VALID ditampilkan oleh aplikasi; log ini hanya memuat cuplikan acuan.

@@ -1,0 +1,48 @@
+# Tahap 06 — Sanitizer dan Smoke Menu M1
+
+Status: **PASS**
+Tanggal: 2026-12-14 UTC
+
+## ASan+UBSan harness Tahap 06
+
+```bash
+g++ -std=c++17 -Wall -Wextra -pedantic \
+  -fsanitize=address,undefined -fno-omit-frame-pointer -g -O1 -Isrc \
+  src/dataset_loader.cpp src/m1.cpp tests/stage06_tests.cpp \
+  -o /tmp/opencode/stage06_tests_san
+ASAN_OPTIONS=detect_leaks=1 /tmp/opencode/stage06_tests_san
+```
+
+Hasil: exit 0; `Total checks: 71, failures: 0`; tidak ada laporan sanitizer.
+
+## ASan+UBSan aplikasi, menu 11
+
+```bash
+g++ -std=c++17 -Wall -Wextra -pedantic \
+  -fsanitize=address,undefined -fno-omit-frame-pointer -g -O1 -Isrc \
+  src/call_trace.cpp src/candidate_list.cpp src/dataset_loader.cpp \
+  src/file_io.cpp src/history_stack.cpp src/m1.cpp src/ranking.cpp \
+  src/search.cpp src/stage05.cpp src/main.cpp \
+  -o /tmp/opencode/app_s06_san
+printf '11\n0\n' | ASAN_OPTIONS=detect_leaks=1 /tmp/opencode/app_s06_san
+```
+
+Hasil: exit 0; tidak ada `ERROR` atau `runtime error`.
+
+## Smoke menu 11 (tanpa sanitizer)
+
+```bash
+printf '11\n0\n' | /tmp/opencode/app_s06
+```
+
+Cuplikan hasil: exit 0.
+
+```text
+Record VALID: 30
+Rentang A: min 8.40, max 496.80
+Rentang B: min 4.75, max 298.20
+K14-001  Jalan          272.91  166.95    54.16    55.27       75.00    58.66
+K14-004  Taman            8.40    4.75     0.00     0.00       25.00     5.00
+K14-011  Industri       496.80  298.20   100.00   100.00      100.00   100.00
+Skor M1 bukan skor akhir. M2 dan S belum dihitung pada tahap ini.
+```

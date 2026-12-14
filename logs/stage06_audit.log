@@ -1,0 +1,27 @@
+# Tahap 06 — Audit M1
+
+Status: **PASS**
+Tanggal: 2026-12-14 UTC
+
+## Audit algoritma terlarang
+
+```bash
+grep -RInE "std::sort[[:space:]]*\(|std::find[[:space:]]*\(|std::list[[:space:]]*<|std::stack[[:space:]]*<|struct CallStack|class CallStack" \
+  src/m1.h src/m1.cpp tests/stage06_tests.cpp docs/m1_method.md
+```
+
+Hasil: exit 1, 0 kecocokan. Modul M1 tidak memakai pengganti STL terlarang.
+
+## Audit jaringan/dependency
+
+```bash
+grep -RInE "curl|wget|http://|https://|requests|axios" \
+  src/m1.h src/m1.cpp tests/stage06_tests.cpp
+```
+
+Hasil: exit 1, 0 kecocokan. M1 hanya memakai standard library C++17.
+
+## Catatan
+
+- Tidak ada dependency eksternal atau layanan berbayar.
+- Tidak ada commit, push, atau deploy pada Tahap 06.
